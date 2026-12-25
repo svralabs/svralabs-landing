@@ -7,6 +7,7 @@
     type PortfolioItem,
     type ProjectType
   } from '$lib/data/portfolio';
+  import { codecuyCatalogItems } from '$lib/data/codecuyPortfolio';
   import { magneticButton, isReducedMotion } from '$lib/actions/gsapParallax';
 
   let pageRoot: HTMLElement;
@@ -22,9 +23,10 @@
   const systemItems = $derived(
     portfolioItems.filter((item) => item.projectType === 'system')
   );
-  const landingItems = $derived(
-    portfolioItems.filter((item) => item.projectType === 'landing-page')
-  );
+  const landingItems = $derived([
+    ...portfolioItems.filter((item) => item.projectType === 'landing-page'),
+    ...codecuyCatalogItems
+  ]);
 
   const landingCategories = $derived.by(() => {
     const seen = new Map<string, string>();
@@ -243,9 +245,9 @@
 
 <svelte:head>
   <title>Portofolio Website, Landing Page &amp; Sistem Bisnis Pekalongan | Svralabs</title>
-  <meta name="description" content="Katalog portofolio jasa pembuatan website, landing page, sistem kasir POS, dan aplikasi web kustom dari Svralabs Pekalongan. Coba 18 live demo langsung di browser." />
+  <meta name="description" content="Katalog portofolio jasa pembuatan website, landing page, sistem kasir POS, dan aplikasi web kustom dari Svralabs Pekalongan. Coba 165 live demo langsung di browser." />
   <meta property="og:title" content="Portofolio Website, Landing Page &amp; Sistem Bisnis Pekalongan | Svralabs" />
-  <meta property="og:description" content="Jelajahi 20 karya sistem operasional bisnis dan showcase landing page dari Svralabs Pekalongan." />
+  <meta property="og:description" content="Jelajahi sistem operasional bisnis, website, landing page, dan 159+ live demo interaktif dari Svralabs Pekalongan." />
   <meta property="og:url" content="https://www.svralabs.com/portfolio" />
   <meta property="og:image" content="https://www.svralabs.com/logo.png" />
   <link rel="canonical" href="https://www.svralabs.com/portfolio" />
@@ -261,7 +263,7 @@
           <img src="/logo.webp" alt="Svralabs" width="776" height="250" class="brand-logo h-6 md:h-7 w-auto object-contain" />
         </a>
         <span class="text-text-muted/40 hidden sm:inline">/</span>
-        <span class="font-mono text-[11px] uppercase tracking-wider text-text-muted hidden sm:inline">Katalog · {portfolioItems.length} Karya</span>
+        <span class="font-mono text-[11px] uppercase tracking-wider text-text-muted hidden sm:inline">Katalog · {systemItems.length + landingItems.length} Karya</span>
       </div>
 
       <div class="flex items-center gap-3 sm:gap-4">
@@ -315,7 +317,8 @@
           class="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-label-bold transition-all duration-200 cursor-pointer whitespace-nowrap {activeScope === 'system' ? 'bg-primary text-on-primary shadow-sm' : 'text-text-muted hover:text-on-surface hover:bg-white/60'}"
         >
           <span class="material-symbols-outlined text-[18px]">developer_board</span>
-          <span>Sistem &amp; Aplikasi Bisnis</span>
+          <span class="hidden sm:inline">Sistem &amp; Aplikasi Bisnis</span>
+          <span class="sm:hidden">Sistem</span>
           <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold {activeScope === 'system' ? 'bg-on-primary/15 text-on-primary' : 'bg-surface-container-high text-text-muted'}">
             {systemItems.length}
           </span>
@@ -328,7 +331,8 @@
           class="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-label-bold transition-all duration-200 cursor-pointer whitespace-nowrap {activeScope === 'landing-page' ? 'bg-primary text-on-primary shadow-sm' : 'text-text-muted hover:text-on-surface hover:bg-white/60'}"
         >
           <span class="material-symbols-outlined text-[18px]">web</span>
-          <span>Website &amp; Landing Page</span>
+          <span class="hidden sm:inline">Website &amp; Landing Page</span>
+          <span class="sm:hidden">Website &amp; Demo</span>
           <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold {activeScope === 'landing-page' ? 'bg-on-primary/15 text-on-primary' : 'bg-surface-container-high text-text-muted'}">
             {landingItems.length}
           </span>
@@ -463,7 +467,7 @@
 
     <!-- Search & Filter Bar -->
     <div class="mb-8 flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
-      <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
+      <div class="flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap pb-2 md:pb-0 no-scrollbar">
         {#each activeCategories as cat}
           <button
             type="button"
@@ -660,7 +664,7 @@
                       loading="lazy"
                       decoding="async"
                       onload={(e) => handleThumbLoad(item.id, e)}
-                      class="relative z-10 w-full h-full {isPortrait ? 'object-contain py-1.5' : 'object-cover object-top'} group-hover:scale-[1.03] transition-transform duration-500"
+                      class="relative z-10 w-full h-full {isPortrait ? 'object-contain py-1.5' : item.image.startsWith('/projects/catalog/') ? 'object-cover object-center' : 'object-cover object-top'} group-hover:scale-[1.03] transition-transform duration-500"
                     />
                     <div class="absolute inset-0 z-20 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3">
                       <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-on-surface text-[11px] font-label-bold shadow-sm">
