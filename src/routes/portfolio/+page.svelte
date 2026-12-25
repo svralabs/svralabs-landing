@@ -242,10 +242,10 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <svelte:head>
-  <title>Katalog Project &amp; Live Demo Sistem | Svralabs</title>
-  <meta name="description" content="Katalog project sistem digital, aplikasi web kustom, dan showcase website dari Svralabs. Coba live demo langsung atau baca detail implementasinya." />
-  <meta property="og:title" content="Katalog Project &amp; Live Demo Sistem | Svralabs" />
-  <meta property="og:description" content="Portofolio sistem bisnis dan showcase website serta landing page dari Svralabs Pekalongan." />
+  <title>Portofolio Website, Landing Page &amp; Sistem Bisnis Pekalongan | Svralabs</title>
+  <meta name="description" content="Katalog portofolio jasa pembuatan website, landing page, sistem kasir POS, dan aplikasi web kustom dari Svralabs Pekalongan. Coba 18 live demo langsung di browser." />
+  <meta property="og:title" content="Portofolio Website, Landing Page &amp; Sistem Bisnis Pekalongan | Svralabs" />
+  <meta property="og:description" content="Jelajahi 20 karya sistem operasional bisnis dan showcase landing page dari Svralabs Pekalongan." />
   <meta property="og:url" content="https://www.svralabs.com/portfolio" />
   <meta property="og:image" content="https://www.svralabs.com/logo.png" />
   <link rel="canonical" href="https://www.svralabs.com/portfolio" />

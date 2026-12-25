@@ -208,7 +208,7 @@
       <!-- Top Pill Badge -->
       <div class="hero-badge-tag inline-flex items-center gap-2.5 bg-white/95 border border-border-hairline rounded-full px-4 py-1.5 mb-2.5 md:mb-3 shadow-sm">
         <span class="hero-eyebrow-rule block w-4 h-[2px] rounded-full bg-primary" aria-hidden="true"></span>
-        <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted font-semibold">Software House · Pekalongan</span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted font-semibold">Jasa Website &amp; Software · Pekalongan</span>
       </div>
 
       <!-- Headline: full masked kinetic word entrance on mount -->
@@ -224,7 +224,7 @@
 
       <!-- Subtitle -->
       <p class="hero-subtitle font-body-lg text-body-lg text-text-muted max-w-2xl mb-4 md:mb-5 leading-relaxed">
-        Kami membangun sistem kasir, rekam medis klinik, kontrol stok gudang, dan aplikasi kustom sesuai alur kerja timmu. Bisa langsung pakai, atau pesan sekali bayar tanpa biaya bulanan.
+        Kami mengerjakan jasa pembuatan website, landing page, sistem kasir POS, rekam medis klinik, dan aplikasi kustom untuk bisnis di Pekalongan maupun luar kota. Bisa siap pakai atau pesan sekali bayar.
       </p>
 
       <!-- CTAs with Magnetic Hover -->

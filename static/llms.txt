@@ -1,23 +1,31 @@
-# Svralabs — Software House & Solusi Sistem Bisnis Digital
+# Svralabs | Jasa Pembuatan Website, Landing Page & Sistem Bisnis Pekalongan
 
-> Svralabs adalah studio software engineering dan konsultan teknologi digital berbasis di Pekalongan, Jawa Tengah, Indonesia. Kami merancang dan membangun sistem digitalisasi bisnis, aplikasi kasir (POS), Enterprise Resource Planning (ERP), SIMPUS (Sistem Informasi Manajemen Puskesmas) terintegrasi SATUSEHAT, serta platform kustom untuk UMKM dan enterprise.
+> Svralabs adalah studio software engineering dan penyedia jasa pembuatan website, landing page, sistem kasir POS, rekam medis EMR, serta aplikasi kustom berbasis di Pekalongan, Jawa Tengah, Indonesia.
 
-## Layanan & Produk Utama
+## Layanan Utama
 
+- [Jasa Pembuatan Website Pekalongan](https://www.svralabs.com/jasa-pembuatan-website-pekalongan): Company profile, katalog UMKM, website sekolah, klinik, dan web kustom cepat serta SEO-ready.
+- [Jasa Landing Page Pekalongan](https://www.svralabs.com/jasa-landing-page-pekalongan): Halaman tunggal fokus konversi untuk kampanye iklan Meta/Google Ads, promo, dan CTA WhatsApp langsung.
 - [POS & Ritel](https://www.svralabs.com/#layanan): Aplikasi kasir multi-kasir, cetak nota thermal Bluetooth, scan barcode, dan laporan keuangan harian otomatis.
-- [SIMPUS / EMR Rekam Medis](https://www.svralabs.com/studi-kasus/puskesmas-wonokerto): Sistem informasi puskesmas dan klinik terintegrasi rekam medis elektronik dan standar Kemenkes SATUSEHAT.
-- [ERP & Multi-Gudang Grosir](https://www.svralabs.com/studi-kasus/pos-wonopringgo): Manajemen inventaris bahan baku vs barang jadi, stok multi-cabang, dan sistem otomatisasi invoice/surat jalan.
-- [Sistem Kustom & Integrasi API](https://www.svralabs.com/#layanan): Pengembangan web app berbasis arsitektur modern (SvelteKit, Tailwind CSS, high-security backend).
-- [Live Demo](https://demo.svralabs.com): Akses langsung katalog demo interaktif solusi dan template bisnis kami.
+- [SIMPUS / EMR Rekam Medis](https://www.svralabs.com/project/puskesmas-wonokerto): Sistem informasi puskesmas dan klinik berbasis intranet lokal.
+- [ERP & Multi-Gudang Grosir](https://www.svralabs.com/project/pos-wonopringgo): Manajemen inventaris bahan baku vs barang jadi, stok multi-cabang, dan harga grosir dinamis.
+- [Katalog Portofolio & 18 Live Demo](https://www.svralabs.com/portfolio): 20 karya sistem operasional dan landing page aktif yang dapat diuji langsung.
+- [Live Demo Hub](https://demo.svralabs.com): Portal demo interaktif untuk mencoba berbagai aplikasi dan template website.
 
-## Studi Kasus Nyata
+## Studi Kasus Klien Aktif
 
-- [Puskesmas Wonokerto](https://www.svralabs.com/studi-kasus/puskesmas-wonokerto): Implementasi SIMPUS & EMR terintegrasi SATUSEHAT di Pekalongan. Waktu tunggu pendaftaran berkurang dari 15-20 menit menjadi 3-5 menit per pasien.
-- [POS Konveksi Wonopringgo](https://www.svralabs.com/studi-kasus/pos-wonopringgo): Digitalisasi grosir dan ritel pakaian dengan pelacakan inventaris bahan baku real-time dan potongan grosir otomatis.
+- [Puskesmas Wonokerto](https://www.svralabs.com/project/puskesmas-wonokerto): Digitalisasi pendaftaran & rekam medis elektronik (EMR) di Pekalongan.
+- [Toko Konveksi Wonopringgo](https://www.svralabs.com/project/pos-wonopringgo): Sistem POS grosir dan manajemen inventaris tekstil di Wonopringgo, Pekalongan.
 
-## Kontak & Kerjasama
+## Artikel Lapangan
+
+- [5 Tanda Toko Ritelmu Sudah Membutuhkan Sistem POS Cloud](https://www.svralabs.com/blog/pos-cloud)
+- [Pantau Omzet Cabang Kafe Tanpa Harus Keliling](https://www.svralabs.com/blog/manajemen-fnb)
+- [Panduan Mengatur Stok Gudang Anti-Selisih](https://www.svralabs.com/blog/stok-gudang)
+
+## Kontak & Area Layanan
 
 - Website: https://www.svralabs.com
 - WhatsApp: https://wa.me/6285158418944
 - Email: svralabs@gmail.com
-- Lokasi: Pekalongan, Jawa Tengah, Indonesia
+- Area layanan: Kota Pekalongan, Kabupaten Pekalongan, Kajen, Batang, Jawa Tengah, serta layanan daring ke seluruh Indonesia.

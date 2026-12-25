@@ -36,10 +36,10 @@
 </script>
 
 <svelte:head>
-  <title>Svralabs — Software House &amp; Sistem Bisnis Digital | Pekalongan</title>
-  <meta name="description" content="Svralabs adalah software house di Pekalongan spesialis sistem operasional bisnis: Sistem Kasir POS, Rekam Medis EMR Faskes, Manajemen Stok Gudang, dan Custom Software Development." />
-  <meta property="og:title" content="Svralabs — Software House &amp; Sistem Bisnis Digital" />
-  <meta property="og:description" content="Digitalisasi usaha gak perlu mahal dan ribet. Sistem siap pakai dan custom development teruji untuk bisnis lokal hingga enterprise." />
+  <title>Svralabs | Jasa Pembuatan Website, Landing Page &amp; Sistem Bisnis Pekalongan</title>
+  <meta name="description" content="Svralabs adalah jasa pembuatan website, landing page, sistem kasir POS, rekam medis EMR, dan software kustom di Pekalongan untuk UMKM hingga instansi." />
+  <meta property="og:title" content="Svralabs | Jasa Pembuatan Website, Landing Page &amp; Sistem Bisnis Pekalongan" />
+  <meta property="og:description" content="Pembuatan website company profile, landing page konversi, kasir POS, dan aplikasi kustom di Pekalongan. Konsultasi gratis dan demo live tersedia." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.svralabs.com/" />
   <meta property="og:image" content="https://www.svralabs.com/logo.png" />
@@ -49,7 +49,7 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Svralabs",
-    "description": "Software house di Pekalongan spesialis sistem kasir POS, rekam medis EMR faskes, manajemen stok gudang, dan custom software.",
+    "description": "Jasa pembuatan website, landing page, sistem kasir POS, rekam medis EMR faskes, manajemen stok gudang, dan custom software di Pekalongan.",
     "url": "https://www.svralabs.com",
     "telephone": "+6285158418944",
     "email": "svralabs@gmail.com",
@@ -59,7 +59,21 @@
       "addressRegion": "Jawa Tengah",
       "addressCountry": "ID"
     },
-    "sameAs": []
+    "areaServed": [
+      { "@type": "City", "name": "Pekalongan" },
+      { "@type": "AdministrativeArea", "name": "Kabupaten Pekalongan" },
+      { "@type": "AdministrativeArea", "name": "Batang" },
+      { "@type": "AdministrativeArea", "name": "Jawa Tengah" }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Layanan Svralabs Pekalongan",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Jasa Pembuatan Website Pekalongan", "url": "https://www.svralabs.com/jasa-pembuatan-website-pekalongan" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Jasa Landing Page Pekalongan", "url": "https://www.svralabs.com/jasa-landing-page-pekalongan" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistem Kasir POS & Operasional Bisnis", "url": "https://www.svralabs.com/portfolio" } }
+      ]
+    }
   })}<\/script>`}
 </svelte:head>
 

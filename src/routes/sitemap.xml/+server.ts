@@ -1,4 +1,5 @@
 import { portfolioItems } from '$lib/data/portfolio';
+import { articles } from '$lib/data/articles';
 
 export const prerender = true;
 
@@ -7,6 +8,8 @@ const BASE = 'https://www.svralabs.com';
 export function GET() {
   const staticRoutes = [
     { path: '/', priority: '1.0', changefreq: 'weekly' },
+    { path: '/jasa-pembuatan-website-pekalongan', priority: '0.95', changefreq: 'monthly' },
+    { path: '/jasa-landing-page-pekalongan', priority: '0.95', changefreq: 'monthly' },
     { path: '/portfolio', priority: '0.9', changefreq: 'weekly' },
     { path: '/privasi', priority: '0.3', changefreq: 'yearly' }
   ];
@@ -28,6 +31,14 @@ export function GET() {
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>`
+    ),
+    ...articles.map(
+      (article) => `  <url>
+    <loc>${BASE}/blog/${article.slug}</loc>
+    <lastmod>${article.publishedAt}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>`
     )
   ];
