@@ -227,6 +227,7 @@
             <li><a class="text-text-muted hover:text-primary transition-colors" href="/project/purchasing-garwo">Warmindo Garwo Purchasing</a></li>
             <li><a class="text-text-muted hover:text-primary transition-colors" href="/jasa-pembuatan-website-pekalongan">Jasa Pembuatan Website Pekalongan</a></li>
             <li><a class="text-text-muted hover:text-primary transition-colors" href="/jasa-landing-page-pekalongan">Jasa Landing Page Pekalongan</a></li>
+            <li><a class="text-text-muted hover:text-primary transition-colors" href="/jasa-aplikasi-kasir-pekalongan">Jasa Aplikasi Kasir Pekalongan</a></li>
             <li><a class="text-text-muted hover:text-primary transition-colors" href="/portfolio?scope=landing">Katalog Website &amp; Landing Page</a></li>
           </ul>
         </div>

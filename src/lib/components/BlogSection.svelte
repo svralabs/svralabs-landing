@@ -6,7 +6,8 @@
   import { articles } from '$lib/data/articles';
 
   const leadArticle = articles[0];
-  const sideArticles = articles.slice(1);
+  const sideArticles = articles.slice(1, 3);
+  const moreArticles = articles.slice(3);
 
   let blogRoot: HTMLElement;
   let headlineEl: HTMLElement;
@@ -171,5 +172,28 @@
       </div>
 
     </div>
+
+    {#if moreArticles.length > 0}
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        {#each moreArticles as article}
+          <a
+            href="/blog/{article.slug}"
+            class="bg-white rounded-2xl border border-border-hairline px-5 py-4 hover:border-primary/35 hover:shadow-xs transition-all flex items-center justify-between gap-4 group"
+          >
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 text-[11px] font-mono mb-1">
+                <span class="text-primary font-semibold uppercase tracking-wider">{article.category}</span>
+                <span class="text-text-muted/40">·</span>
+                <span class="text-text-muted">{article.readTime}</span>
+              </div>
+              <h3 class="font-headline-md text-sm sm:text-[15px] font-semibold text-on-surface group-hover:text-primary transition-colors line-clamp-1">
+                {article.title}
+              </h3>
+            </div>
+            <span class="material-symbols-outlined text-primary text-[18px] shrink-0 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </a>
+        {/each}
+      </div>
+    {/if}
   </div>
 </section>

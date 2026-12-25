@@ -65,6 +65,14 @@
       "https://www.threads.com/@svralabs",
       "https://github.com/svralabs"
     ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "09:00",
+        "closes": "17:00"
+      }
+    ],
     "areaServed": [
       { "@type": "City", "name": "Kota Pekalongan" },
       { "@type": "AdministrativeArea", "name": "Kabupaten Pekalongan" },

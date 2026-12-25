@@ -111,5 +111,70 @@ export const articles: Article[] = [
       href: '/jasa-pembuatan-website-pekalongan',
       label: 'Konsultasi Website & Sistem Inventaris Pekalongan'
     }
+  },
+  {
+    id: 'biaya-website-landing-page-pekalongan',
+    slug: 'biaya-website-landing-page-pekalongan',
+    category: 'Website & SEO',
+    readTime: '4 menit baca',
+    publishedAt: '2026-12-25',
+    title: 'Faktor yang Menentukan Biaya Pembuatan Website & Landing Page di Pekalongan',
+    excerpt: 'Kenapa harga jasa website bisa sangat berbeda, dan apa saja yang perlu dipastikan sebelum memesan.',
+    image: '/blog/blog-1.webp',
+    alt: 'Perencanaan anggaran pembuatan website dan landing page bisnis di Pekalongan',
+    points: [
+      'Jumlah halaman & jenis fitur: landing page satu halaman jauh lebih ringkas dibanding website katalog atau sistem web dengan login admin.',
+      'Domain dan hosting tahunan: pastikan sejak awal apakah penawaran sudah mencakup perpanjangan tahunan domain (.com/.id) atau terpisah.',
+      'Optimasi kecepatan dan mobile: tampilan HP yang ringan dan gambar terkompresi sangat memengaruhi hasil iklan dan kenyamanan pembaca.',
+      'Hak milik source code & akses: tanyakan apakah website bebas biaya langganan wajib setelah selesai dikerjakan.',
+      'Kesiapan SEO dasar: struktur heading, meta title/description, sitemap.xml, dan verifikasi Google Search Console.'
+    ],
+    takeaway: 'Jangan hanya membandingkan harga paling murah; pastikan sejak awal siapa pemilik domain, apa saja fitur yang didapat, dan apakah ada dukungan setelah rilis.',
+    sections: [
+      {
+        heading: 'Perbedaan ruang lingkup landing page, company profile, dan sistem web',
+        body: 'Landing page berfokus pada satu penawaran dan mengarahkan klik langsung ke WhatsApp. Company profile menambahkan beberapa halaman seperti profil usaha, layanan, portofolio, dan kontak. Sementara sistem web kustom (seperti aplikasi kasir POS mulai Rp 3,5 jt per proyek) melibatkan database, hak akses staf, dan alur operasional harian.'
+      },
+      {
+        heading: 'Biaya tersembunyi yang sering terlewat',
+        body: 'Beberapa penawaran murah belum mencakup domain, sertifikat SSL, revisi tampilan, atau mengunci website pada biaya langganan tahunan tinggi. Di Svralabs, ruang lingkup dan estimasi biaya dijelaskan di awal lewat WhatsApp sesuai jumlah halaman dan fitur yang benar-benar dibutuhkan usaha Anda.'
+      }
+    ],
+    relatedService: {
+      href: '/jasa-pembuatan-website-pekalongan',
+      label: 'Tanya Estimasi Jasa Pembuatan Website Pekalongan'
+    }
+  },
+  {
+    id: 'landing-page-vs-company-profile-umkm',
+    slug: 'landing-page-vs-company-profile-umkm',
+    category: 'Strategi Digital',
+    readTime: '3 menit baca',
+    publishedAt: '2026-12-25',
+    title: 'Landing Page vs Website Company Profile: Mana yang Cocok untuk UMKM?',
+    excerpt: 'Pilih format website yang tepat sesuai tujuan promosi supaya anggaran digital tidak terbuang.',
+    image: '/blog/blog-2.webp',
+    alt: 'Pemilik UMKM membandingkan kebutuhan landing page dan company profile',
+    points: [
+      'Pilih Landing Page jika menjalankan iklan Meta/Google Ads untuk satu promo, layanan unggulan, atau pendaftaran acara.',
+      'Pilih Company Profile jika bisnis membutuhkan kredibilitas di mata klien korporat, dinas, sekolah, atau distributor besar.',
+      'Keduanya bisa digabungkan: beranda resmi sebagai company profile, ditambah landing page terpisah untuk tiap layanan atau area kota.',
+      'Untuk UMKM di Pekalongan yang baru mulai digitalisasi, tombol WhatsApp yang jelas lebih efektif daripada formulir panjang.'
+    ],
+    takeaway: 'Mulai dari format yang paling dekat dengan sumber pelanggan Anda sekarang, lalu kembangkan halaman layanan secara bertahap seiring pertumbuhan usaha.',
+    sections: [
+      {
+        heading: 'Kapan landing page lebih efektif?',
+        body: 'Ketika calon pembeli datang dari klik iklan atau bio Instagram, mereka butuh jawaban cepat: layanan apa yang dijual, berapa gambar contoh hasilnya, dan ke mana harus menghubungi. Halaman tunggal tanpa menu navigasi berlebihan membantu menjaga fokus hingga tombol WhatsApp.'
+      },
+      {
+        heading: 'Kapan company profile lebih tepat?',
+        body: 'Saat mengikuti pengadaan, menawarkan jasa B2B, atau membangun kepercayaan jangka panjang di pencarian Google, website multi-halaman memberi ruang lebih rapi untuk profil tim, portofolio proyek, halaman layanan per kebutuhan, dan artikel edukasi.'
+      }
+    ],
+    relatedService: {
+      href: '/jasa-landing-page-pekalongan',
+      label: 'Lihat Jasa Landing Page Pekalongan'
+    }
   }
 ];

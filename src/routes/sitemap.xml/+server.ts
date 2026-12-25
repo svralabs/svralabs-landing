@@ -10,6 +10,7 @@ export function GET() {
     { path: '/', priority: '1.0', changefreq: 'weekly' },
     { path: '/jasa-pembuatan-website-pekalongan', priority: '0.95', changefreq: 'monthly' },
     { path: '/jasa-landing-page-pekalongan', priority: '0.95', changefreq: 'monthly' },
+    { path: '/jasa-aplikasi-kasir-pekalongan', priority: '0.95', changefreq: 'monthly' },
     { path: '/portfolio', priority: '0.9', changefreq: 'weekly' },
     { path: '/privasi', priority: '0.3', changefreq: 'yearly' }
   ];
