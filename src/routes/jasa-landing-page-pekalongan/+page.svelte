@@ -11,7 +11,7 @@
   eyebrow="Landing Page · Konversi & Iklan"
   headlinePrefix="Jasa Landing Page Pekalongan untuk"
   headlineAccent="Ubah Klik Jadi Chat."
-  subtitle="Satu halaman fokus untuk mengenalkan penawaran, menampilkan bukti visual, dan mengarahkan pengunjung langsung ke WhatsApp atau booking. Cocok untuk bisnis lokal di Pekalongan yang menjalankan promosi organik maupun iklan berbayar."
+  subtitle="Layanan pembuatan landing page Pekalongan dan landing page iklan untuk mengenalkan penawaran, menampilkan bukti visual, dan mengarahkan pengunjung langsung ke WhatsApp atau booking. Ringan di HP dan fokus pada satu aksi utama."
   waText="Halo Svralabs, saya tertarik membuat landing page untuk bisnis saya di Pekalongan."
   featuresTitle="Kenapa Bisnis Butuh Landing Page Terpisah"
   featuresSubtitle="Berbeda dari beranda umum yang punya banyak menu, landing page menjaga perhatian pengunjung tetap terarah pada satu penawaran utama."

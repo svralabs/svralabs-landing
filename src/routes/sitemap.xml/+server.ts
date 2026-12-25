@@ -11,6 +11,10 @@ export function GET() {
     { path: '/jasa-pembuatan-website-pekalongan', priority: '0.95', changefreq: 'monthly' },
     { path: '/jasa-landing-page-pekalongan', priority: '0.95', changefreq: 'monthly' },
     { path: '/jasa-aplikasi-kasir-pekalongan', priority: '0.95', changefreq: 'monthly' },
+    { path: '/software-house-pekalongan', priority: '0.95', changefreq: 'monthly' },
+    { path: '/jasa-website-batik-konveksi-pekalongan', priority: '0.9', changefreq: 'monthly' },
+    { path: '/jasa-toko-online-umkm-pekalongan', priority: '0.9', changefreq: 'monthly' },
+    { path: '/jasa-website-company-profile-pekalongan', priority: '0.9', changefreq: 'monthly' },
     { path: '/portfolio', priority: '0.9', changefreq: 'weekly' },
     { path: '/privasi', priority: '0.3', changefreq: 'yearly' }
   ];

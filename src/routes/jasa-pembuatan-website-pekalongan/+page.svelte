@@ -11,7 +11,7 @@
   eyebrow="Web Development · Pekalongan & Batang"
   headlinePrefix="Jasa Pembuatan Website Pekalongan yang"
   headlineAccent="Siap Cari Pelanggan."
-  subtitle="Kami membangun website company profile, katalog produk, profil sekolah, klinik, hingga aplikasi web kustom untuk bisnis di Kota dan Kabupaten Pekalongan. Kode bersih, cepat di HP, dan langsung siap terhubung ke WhatsApp."
+  subtitle="Kami adalah web developer di Pekalongan yang mengerjakan jasa buat website company profile, katalog produk, profil sekolah, klinik, hingga aplikasi web kustom. Bikin web dengan kode bersih, cepat di HP, dan langsung siap terhubung ke WhatsApp."
   waText="Halo Svralabs, saya ingin konsultasi jasa pembuatan website di Pekalongan."
   featuresTitle="Jenis Website yang Kami Kerjakan"
   featuresSubtitle="Dirancang menyesuaikan kebutuhan usaha lokal seperti batik, konveksi, kuliner, properti, jasa, dan instansi di Pekalongan maupun luar kota."
@@ -90,8 +90,8 @@
       a: 'Dari sisi teknis sudah disiapkan: struktur HTML semantik, title & meta description unik, canonical URL, sitemap.xml, robots.txt, serta schema LocalBusiness. Setelah rilis, kami bantu langkah verifikasi dan submit ke Google Search Console.'
     },
     {
-      q: 'Bisakah website dibuat tanpa biaya bulanan wajib?',
-      a: 'Untuk proyek kustom sekali bayar, source code dan sistem menjadi milik klien. Biaya berkala yang biasanya ada hanya perpanjangan tahunan domain dan hosting sesuai penyedia yang dipilih.'
+      q: 'Berapa biaya jasa buat website di Pekalongan?',
+      a: 'Untuk landing page dan company profile, estimasi menyesuaikan jumlah halaman serta kebutuhan fitur seperti booking atau integrasi WhatsApp. Untuk sistem web kustom sekali bayar, proyek dimulai dari Rp 3,5 jt.'
     },
     {
       q: 'Apa bedanya website company profile dengan sistem web kustom?',

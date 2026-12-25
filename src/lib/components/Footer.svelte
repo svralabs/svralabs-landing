@@ -225,9 +225,6 @@
             <li><a class="text-text-muted hover:text-primary transition-colors" href="/project/kopi-seruni">Toko Kopi Seruni (POS F&amp;B)</a></li>
             <li><a class="text-text-muted hover:text-primary transition-colors" href="/project/laundry">SVRA Laundry Solutions</a></li>
             <li><a class="text-text-muted hover:text-primary transition-colors" href="/project/purchasing-garwo">Warmindo Garwo Purchasing</a></li>
-            <li><a class="text-text-muted hover:text-primary transition-colors" href="/jasa-pembuatan-website-pekalongan">Jasa Pembuatan Website Pekalongan</a></li>
-            <li><a class="text-text-muted hover:text-primary transition-colors" href="/jasa-landing-page-pekalongan">Jasa Landing Page Pekalongan</a></li>
-            <li><a class="text-text-muted hover:text-primary transition-colors" href="/jasa-aplikasi-kasir-pekalongan">Jasa Aplikasi Kasir Pekalongan</a></li>
             <li><a class="text-text-muted hover:text-primary transition-colors" href="/portfolio?scope=landing">Katalog Website &amp; Landing Page</a></li>
           </ul>
         </div>
@@ -244,6 +241,26 @@
 
     </div>
 
+  </div>
+
+  <!-- Compact Local Services Discovery Strip (Internal SEO Linking) -->
+  <div class="w-full max-w-6xl mx-auto pt-5 mt-2 border-t border-border-hairline/50 relative z-10">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-text-muted">
+      <span class="font-mono text-[10px] uppercase tracking-wider text-on-surface font-semibold mr-1">Layanan Pekalongan:</span>
+      <a href="/software-house-pekalongan" class="hover:text-primary transition-colors">Software House Pekalongan</a>
+      <span class="text-text-muted/30">·</span>
+      <a href="/jasa-pembuatan-website-pekalongan" class="hover:text-primary transition-colors">Jasa Pembuatan Website</a>
+      <span class="text-text-muted/30">·</span>
+      <a href="/jasa-landing-page-pekalongan" class="hover:text-primary transition-colors">Jasa Landing Page</a>
+      <span class="text-text-muted/30">·</span>
+      <a href="/jasa-website-batik-konveksi-pekalongan" class="hover:text-primary transition-colors">Website Batik &amp; Konveksi</a>
+      <span class="text-text-muted/30">·</span>
+      <a href="/jasa-toko-online-umkm-pekalongan" class="hover:text-primary transition-colors">Toko Online UMKM</a>
+      <span class="text-text-muted/30">·</span>
+      <a href="/jasa-website-company-profile-pekalongan" class="hover:text-primary transition-colors">Company Profile</a>
+      <span class="text-text-muted/30">·</span>
+      <a href="/jasa-aplikasi-kasir-pekalongan" class="hover:text-primary transition-colors">Aplikasi Kasir POS</a>
+    </div>
   </div>
 
   <!-- Bottom Legal Strip (Kept outside section-depth-stage for accessible 100% contrast & zero opacity degradation) -->

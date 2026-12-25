@@ -11,7 +11,7 @@
   eyebrow="Sistem Kasir POS · Pekalongan & Karesidenan"
   headlinePrefix="Jasa Aplikasi Kasir Pekalongan yang"
   headlineAccent="Bikin Stok & Kas Rapi."
-  subtitle="Solusi kasir POS untuk toko ritel, kafe, konveksi grosir, dan laundry di Kota Pekalongan serta Karesidenan Pekalongan. Bisa pilih siap pakai bulanan atau bangun sistem kustom sekali bayar sesuai alur kerja tim Anda."
+  subtitle="Solusi aplikasi kasir toko, kasir kafe, konveksi grosir, dan kasir laundry di Kota Pekalongan serta Karesidenan Pekalongan. Bisa pilih siap pakai bulanan atau bangun sistem kustom sekali bayar sesuai alur kerja tim Anda."
   waText="Halo Svralabs, saya ingin konsultasi aplikasi kasir POS untuk usaha saya di Pekalongan."
   featuresTitle="Fitur Utama Sistem Kasir & Operasional"
   featuresSubtitle="Dirancang agar kasir baru cepat paham di layar transaksi, sementara owner tetap punya kontrol stok dan laporan harian."
