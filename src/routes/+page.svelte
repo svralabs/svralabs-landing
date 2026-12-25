@@ -55,15 +55,24 @@
     "email": "svralabs@gmail.com",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "Pekalongan",
+      "streetAddress": "Perum BRD Residence Blok K3 No. 9, Pringrejo, Pekalongan Barat",
+      "addressLocality": "Kota Pekalongan",
       "addressRegion": "Jawa Tengah",
+      "postalCode": "51116",
       "addressCountry": "ID"
     },
+    "sameAs": [
+      "https://www.threads.com/@svralabs",
+      "https://github.com/svralabs"
+    ],
     "areaServed": [
-      { "@type": "City", "name": "Pekalongan" },
+      { "@type": "City", "name": "Kota Pekalongan" },
       { "@type": "AdministrativeArea", "name": "Kabupaten Pekalongan" },
       { "@type": "AdministrativeArea", "name": "Batang" },
-      { "@type": "AdministrativeArea", "name": "Jawa Tengah" }
+      { "@type": "AdministrativeArea", "name": "Pemalang" },
+      { "@type": "City", "name": "Kota Tegal" },
+      { "@type": "AdministrativeArea", "name": "Kabupaten Tegal" },
+      { "@type": "AdministrativeArea", "name": "Brebes" }
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
