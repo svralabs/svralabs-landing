@@ -715,5 +715,653 @@ export const portfolioItems: PortfolioItem[] = [
         image: '/projects/arunika-nusantara/packages-screen.webp'
       }
     ]
+  },
+  {
+    id: 'nadi-ops',
+    slug: 'nadi-ops',
+    projectType: 'system',
+    title: 'Nadi Ops — Dashboard Operasional & Arus Kas Multi-Outlet',
+    client: 'Nadi Ops',
+    category: 'operasional',
+    categoryLabel: 'Dashboard & Operasional',
+    badge: 'Live Demo · Dashboard',
+    tagline: 'Monitoring omset, arus kas harian, dan stok bahan baku lintas cabang (Pekalongan, Batang, Tegal).',
+    description: 'Panel operasional multi-outlet dengan switcher cabang, mode terang/gelap, grafik arus kas batang & kurva SVG, serta daftar stok kritis.',
+    year: '2026',
+    location: 'Pekalongan, Jawa Tengah',
+    status: 'Live Demo',
+    hasDemo: true,
+    demoUrl: 'https://demo.svralabs.com/operational/nadi-ops',
+    iframeSource: 'https://demo.svralabs.com/demos/nadi-ops/index.html',
+    hasCaseStudy: true,
+    caseStudyUrl: '/project/nadi-ops',
+    metrics: [
+      { label: 'Cakupan', value: '3 Cabang' },
+      { label: 'Tema', value: 'Dark & Light' },
+      { label: 'Fitur', value: 'Ekspor CSV' }
+    ],
+    features: [
+      'Filter cabang & periode 7/30/90 hari',
+      'Grafik arus kas batang/kurva SVG',
+      'Command Palette Ctrl K & ekspor CSV'
+    ],
+    techStack: ['HTML', 'CSS', 'GSAP', 'Lenis'],
+    image: '/projects/nadi-ops/hero-screen.webp',
+    heroImage: '/projects/nadi-ops/hero-screen.webp',
+    featured: true,
+    challenges: [
+      'Menyajikan antarmuka yang cepat, modern, dan mudah dipahami baik di desktop maupun smartphone.'
+    ],
+    solutions: [
+      'Membangun halaman statis ringan dengan aset teroptimasi, tipografi rapi, dan alur interaksi langsung.'
+    ],
+    businessImpacts: [
+      {
+        metric: 'Ringan',
+        title: 'Performa Cepat & Siap Pakai',
+        desc: 'Berjalan mulus tanpa ketergantungan backend berat sehingga mudah di-deploy dan dihemat biaya hostingnya.'
+      }
+    ],
+    gallery: [
+      {
+        title: 'Tampilan Utama',
+        desc: 'Tangkapan layar beranda Nadi Ops — Dashboard Operasional & Arus Kas Multi-Outlet.',
+        image: '/projects/nadi-ops/hero-screen.webp'
+      }
+    ]
+  },
+  {
+    id: 'gudang-panel',
+    slug: 'gudang-panel',
+    projectType: 'system',
+    title: 'Gudang — Panel Admin Toko & Pesanan',
+    client: 'Toko Gudang',
+    category: 'pos-retail',
+    categoryLabel: 'Ritel & Admin Toko',
+    badge: 'Live Demo · Dashboard',
+    tagline: 'Panel admin e-commerce monokrom bersih untuk pesanan, retur, kalender, email, dan metrik penjualan.',
+    description: 'Dashboard manajemen toko Tailwind v4 tanpa framework berat, dilengkapi font Geist lokal dan statistik lengkap.',
+    year: '2026',
+    location: 'Pekalongan, Jawa Tengah',
+    status: 'Live Demo',
+    hasDemo: true,
+    demoUrl: 'https://demo.svralabs.com/operational/gudang-panel',
+    iframeSource: 'https://demo.svralabs.com/demos/gudang-panel/index.html',
+    hasCaseStudy: true,
+    caseStudyUrl: '/project/gudang-panel',
+    metrics: [
+      { label: 'Font', value: 'Geist Lokal' },
+      { label: 'Stack', value: 'Zero-Framework' },
+      { label: 'Responsif', value: 'Desktop/Mobile' }
+    ],
+    features: [
+      'Monitoring pesanan & retur',
+      'Target pendapatan & wawasan produk',
+      'Email, kalender & manajemen pengguna'
+    ],
+    techStack: ['Tailwind v4', 'HTML', 'Vanilla JS'],
+    image: '/projects/gudang-panel/hero-screen.webp',
+    heroImage: '/projects/gudang-panel/hero-screen.webp',
+    featured: true,
+    challenges: [
+      'Menyajikan antarmuka yang cepat, modern, dan mudah dipahami baik di desktop maupun smartphone.'
+    ],
+    solutions: [
+      'Membangun halaman statis ringan dengan aset teroptimasi, tipografi rapi, dan alur interaksi langsung.'
+    ],
+    businessImpacts: [
+      {
+        metric: 'Ringan',
+        title: 'Performa Cepat & Siap Pakai',
+        desc: 'Berjalan mulus tanpa ketergantungan backend berat sehingga mudah di-deploy dan dihemat biaya hostingnya.'
+      }
+    ],
+    gallery: [
+      {
+        title: 'Tampilan Utama',
+        desc: 'Tangkapan layar beranda Gudang — Panel Admin Toko & Pesanan.',
+        image: '/projects/gudang-panel/hero-screen.webp'
+      }
+    ]
+  },
+  {
+    id: 'sedia-analytics',
+    slug: 'sedia-analytics',
+    projectType: 'system',
+    title: 'Analitik — Sedia Logistik & Distribusi',
+    client: 'Sedia Logistik',
+    category: 'operasional',
+    categoryLabel: 'Dashboard & Analitik',
+    badge: 'Live Demo · Dashboard',
+    tagline: 'Dashboard analitik pengiriman harian, ketepatan waktu, ongkos per paket, dan distribusi wilayah.',
+    description: 'Panel analitik logistik berbasis token oklch() Tailwind v4 dengan grafik batang bertumpuk SVG dan donat wilayah.',
+    year: '2026',
+    location: 'Pekalongan, Jawa Tengah',
+    status: 'Live Demo',
+    hasDemo: true,
+    demoUrl: 'https://demo.svralabs.com/operational/sedia-analytics',
+    iframeSource: 'https://demo.svralabs.com/demos/sedia-analytics/index.html',
+    hasCaseStudy: true,
+    caseStudyUrl: '/project/sedia-analytics',
+    metrics: [
+      { label: 'Total Paket', value: '162rb/bln' },
+      { label: 'Token', value: 'OKLCH' },
+      { label: 'Grafik', value: 'SVG Murni' }
+    ],
+    features: [
+      'KPI tepat waktu, ongkos & tingkat gagal',
+      'Grafik batang bertumpuk SVG',
+      'Perbandingan periode & dark mode'
+    ],
+    techStack: ['Tailwind v4', 'OKLCH', 'Vanilla JS'],
+    image: '/projects/sedia-analytics/hero-screen.webp',
+    heroImage: '/projects/sedia-analytics/hero-screen.webp',
+    featured: true,
+    challenges: [
+      'Menyajikan antarmuka yang cepat, modern, dan mudah dipahami baik di desktop maupun smartphone.'
+    ],
+    solutions: [
+      'Membangun halaman statis ringan dengan aset teroptimasi, tipografi rapi, dan alur interaksi langsung.'
+    ],
+    businessImpacts: [
+      {
+        metric: 'Ringan',
+        title: 'Performa Cepat & Siap Pakai',
+        desc: 'Berjalan mulus tanpa ketergantungan backend berat sehingga mudah di-deploy dan dihemat biaya hostingnya.'
+      }
+    ],
+    gallery: [
+      {
+        title: 'Tampilan Utama',
+        desc: 'Tangkapan layar beranda Analitik — Sedia Logistik & Distribusi.',
+        image: '/projects/sedia-analytics/hero-screen.webp'
+      }
+    ]
+  },
+  {
+    id: 'kirana-rental',
+    slug: 'kirana-rental',
+    projectType: 'landing-page',
+    title: 'Kirana Rental — Sewa Mobil Pekalongan',
+    client: 'Kirana Rental',
+    category: 'operasional',
+    categoryLabel: 'Rental & Otomotif',
+    badge: 'Live Demo · Website',
+    tagline: 'Website rental mobil lepas kunci & dengan sopir lengkap kalkulator tarif otomatis dan WhatsApp.',
+    description: 'Landing page editorial gelap dengan GSAP ScrollTrigger + SplitText + Lenis, katalog armada, destinasi Pekalongan Raya, dan kalkulator sewa.',
+    year: '2026',
+    location: 'Pekalongan, Jawa Tengah',
+    status: 'Live Demo',
+    hasDemo: true,
+    demoUrl: 'https://demo.svralabs.com/landing/kirana-rental',
+    iframeSource: 'https://demo.svralabs.com/demos/kirana-rental/index.html',
+    hasCaseStudy: true,
+    caseStudyUrl: '/project/kirana-rental',
+    metrics: [
+      { label: 'Kota', value: 'Pekalongan' },
+      { label: 'Fitur', value: 'Kalkulator' },
+      { label: 'Stack', value: 'GSAP + Lenis' }
+    ],
+    features: [
+      'Kalkulator tarif harian otomatis',
+      'Katalog lepas kunci & sopir',
+      'Rekomendasi destinasi Pekalongan'
+    ],
+    techStack: ['HTML', 'CSS', 'GSAP', 'Lenis'],
+    image: '/projects/kirana-rental/hero-screen.webp',
+    heroImage: '/projects/kirana-rental/hero-screen.webp',
+    featured: true,
+    challenges: [
+      'Menyajikan antarmuka yang cepat, modern, dan mudah dipahami baik di desktop maupun smartphone.'
+    ],
+    solutions: [
+      'Membangun halaman statis ringan dengan aset teroptimasi, tipografi rapi, dan alur interaksi langsung.'
+    ],
+    businessImpacts: [
+      {
+        metric: 'Ringan',
+        title: 'Performa Cepat & Siap Pakai',
+        desc: 'Berjalan mulus tanpa ketergantungan backend berat sehingga mudah di-deploy dan dihemat biaya hostingnya.'
+      }
+    ],
+    gallery: [
+      {
+        title: 'Tampilan Utama',
+        desc: 'Tangkapan layar beranda Kirana Rental — Sewa Mobil Pekalongan.',
+        image: '/projects/kirana-rental/hero-screen.webp'
+      }
+    ]
+  },
+  {
+    id: 'serambi-properti',
+    slug: 'serambi-properti',
+    projectType: 'landing-page',
+    title: 'Serambi Properti — Jual, Beli & Sewa Properti',
+    client: 'Serambi Properti',
+    category: 'operasional',
+    categoryLabel: 'Properti & Real Estate',
+    badge: 'Live Demo · Website',
+    tagline: 'Website agensi properti bergaya blueprint arsitektur dengan filter pencarian dan simulasi KPR.',
+    description: 'Katalog properti 6 kota (Pekalongan, Batang, Pemalang, Tegal, Kajen, Wiradesa) lengkap strip galeri hero dan kalkulator KPR.',
+    year: '2026',
+    location: 'Pekalongan, Jawa Tengah',
+    status: 'Live Demo',
+    hasDemo: true,
+    demoUrl: 'https://demo.svralabs.com/landing/serambi-properti',
+    iframeSource: 'https://demo.svralabs.com/demos/serambi-properti/index.html',
+    hasCaseStudy: true,
+    caseStudyUrl: '/project/serambi-properti',
+    metrics: [
+      { label: 'Cakupan', value: '6 Kota' },
+      { label: 'Fitur', value: 'Simulasi KPR' },
+      { label: 'Tema', value: 'Dark & Light' }
+    ],
+    features: [
+      'Filter beli/sewa, kota, jenis & harga',
+      'Simulasi cicilan KPR interaktif',
+      'Header sketsa blueprint SVG'
+    ],
+    techStack: ['HTML', 'CSS', 'GSAP', 'Lenis'],
+    image: '/projects/serambi-properti/hero-screen.webp',
+    heroImage: '/projects/serambi-properti/hero-screen.webp',
+    featured: true,
+    challenges: [
+      'Menyajikan antarmuka yang cepat, modern, dan mudah dipahami baik di desktop maupun smartphone.'
+    ],
+    solutions: [
+      'Membangun halaman statis ringan dengan aset teroptimasi, tipografi rapi, dan alur interaksi langsung.'
+    ],
+    businessImpacts: [
+      {
+        metric: 'Ringan',
+        title: 'Performa Cepat & Siap Pakai',
+        desc: 'Berjalan mulus tanpa ketergantungan backend berat sehingga mudah di-deploy dan dihemat biaya hostingnya.'
+      }
+    ],
+    gallery: [
+      {
+        title: 'Tampilan Utama',
+        desc: 'Tangkapan layar beranda Serambi Properti — Jual, Beli & Sewa Properti.',
+        image: '/projects/serambi-properti/hero-screen.webp'
+      }
+    ]
+  },
+  {
+    id: 'layar-motion',
+    slug: 'layar-motion',
+    projectType: 'landing-page',
+    title: 'Layar Motion — Showcase 4K WebGL2',
+    client: 'Layar Studio',
+    category: 'operasional',
+    categoryLabel: 'Kreatif & Showcase',
+    badge: 'Live Demo · WebGL2',
+    tagline: 'Template motion mockup smartphone 3D murni WebGL2 + Canvas 2D tanpa Framer atau Three.js.',
+    description: 'Pengalaman interaktif berbasis shader WebGL2 murni untuk presentasi layar aplikasi 4K ultra-ringan.',
+    year: '2026',
+    location: 'Pekalongan, Jawa Tengah',
+    status: 'Live Demo',
+    hasDemo: true,
+    demoUrl: 'https://demo.svralabs.com/landing/layar-motion',
+    iframeSource: 'https://demo.svralabs.com/demos/layar-motion/index.html',
+    hasCaseStudy: true,
+    caseStudyUrl: '/project/layar-motion',
+    metrics: [
+      { label: 'Engine', value: 'WebGL2' },
+      { label: 'Ukuran', value: '64 KB' },
+      { label: 'Resolusi', value: '4K Preset' }
+    ],
+    features: [
+      'Shader WebGL2 murni tanpa Three.js',
+      'Canvas 2D prosedural',
+      'Preset rasio & kualitas ekspor'
+    ],
+    techStack: ['WebGL2', 'Canvas 2D', 'Vanilla JS'],
+    image: '/projects/layar-motion/hero-screen.webp',
+    heroImage: '/projects/layar-motion/hero-screen.webp',
+    featured: true,
+    challenges: [
+      'Menyajikan antarmuka yang cepat, modern, dan mudah dipahami baik di desktop maupun smartphone.'
+    ],
+    solutions: [
+      'Membangun halaman statis ringan dengan aset teroptimasi, tipografi rapi, dan alur interaksi langsung.'
+    ],
+    businessImpacts: [
+      {
+        metric: 'Ringan',
+        title: 'Performa Cepat & Siap Pakai',
+        desc: 'Berjalan mulus tanpa ketergantungan backend berat sehingga mudah di-deploy dan dihemat biaya hostingnya.'
+      }
+    ],
+    gallery: [
+      {
+        title: 'Tampilan Utama',
+        desc: 'Tangkapan layar beranda Layar Motion — Showcase 4K WebGL2.',
+        image: '/projects/layar-motion/hero-screen.webp'
+      }
+    ]
+  },
+  {
+    id: 'cukuran-barbershop',
+    slug: 'cukuran-barbershop',
+    projectType: 'landing-page',
+    title: 'Cukuran Barbershop — Booking & 3 Tema',
+    client: 'Cukuran Barbershop',
+    category: 'operasional',
+    categoryLabel: 'Barbershop & Grooming',
+    badge: 'Live Demo · Website',
+    tagline: 'Website barbershop editorial dengan 3 pilihan tema instan, daftar cabang Pekalongan, dan booking kursi.',
+    description: 'Landing page barbershop dengan 8 font WOFF2 lokal, daftar harga layanan, profil barber, dan booking kursi terintegrasi.',
+    year: '2026',
+    location: 'Pekalongan, Jawa Tengah',
+    status: 'Live Demo',
+    hasDemo: true,
+    demoUrl: 'https://demo.svralabs.com/landing/cukuran-barbershop',
+    iframeSource: 'https://demo.svralabs.com/demos/cukuran-barbershop/index.html',
+    hasCaseStudy: true,
+    caseStudyUrl: '/project/cukuran-barbershop',
+    metrics: [
+      { label: 'Tema', value: '3 Pilihan' },
+      { label: 'Cabang', value: '3 Outlet' },
+      { label: 'Font', value: '8 WOFF2' }
+    ],
+    features: [
+      'Switcher 3 tema visual instan',
+      'Coupling cabang & pilih kursi',
+      'Validasi form booking & ringkasan'
+    ],
+    techStack: ['HTML', 'CSS', 'GSAP', 'Lenis'],
+    image: '/projects/cukuran-barbershop/hero-screen.webp',
+    heroImage: '/projects/cukuran-barbershop/hero-screen.webp',
+    featured: true,
+    challenges: [
+      'Menyajikan antarmuka yang cepat, modern, dan mudah dipahami baik di desktop maupun smartphone.'
+    ],
+    solutions: [
+      'Membangun halaman statis ringan dengan aset teroptimasi, tipografi rapi, dan alur interaksi langsung.'
+    ],
+    businessImpacts: [
+      {
+        metric: 'Ringan',
+        title: 'Performa Cepat & Siap Pakai',
+        desc: 'Berjalan mulus tanpa ketergantungan backend berat sehingga mudah di-deploy dan dihemat biaya hostingnya.'
+      }
+    ],
+    gallery: [
+      {
+        title: 'Tampilan Utama',
+        desc: 'Tangkapan layar beranda Cukuran Barbershop — Booking & 3 Tema.',
+        image: '/projects/cukuran-barbershop/hero-screen.webp'
+      }
+    ]
+  },
+  {
+    id: 'pesiar-trip',
+    slug: 'pesiar-trip',
+    projectType: 'landing-page',
+    title: 'Pesiar — Open Trip & Private Trip',
+    client: 'PT Pesiar Nusantara Pekalongan',
+    category: 'travel-tourism',
+    categoryLabel: 'Travel & Pariwisata',
+    badge: 'Live Demo · Website',
+    tagline: 'Landing page open trip bernuansa stiker ilustrasi dengan mini-game packing koper dan kalkulator biaya.',
+    description: 'Website open trip dengan 23 keyframe CSS, 73 ilustrasi SVG, font Bagel Fat One + Gabarito, dan config.js terpisah.',
+    year: '2026',
+    location: 'Pekalongan, Jawa Tengah',
+    status: 'Live Demo',
+    hasDemo: true,
+    demoUrl: 'https://demo.svralabs.com/landing/pesiar-trip',
+    iframeSource: 'https://demo.svralabs.com/demos/pesiar-trip/index.html',
+    hasCaseStudy: true,
+    caseStudyUrl: '/project/pesiar-trip',
+    metrics: [
+      { label: 'Animasi', value: '23 Keyframe' },
+      { label: 'Ilustrasi', value: '73 SVG' },
+      { label: 'Interaktif', value: 'Mini-Game' }
+    ],
+    features: [
+      'Mini-game packing koper interaktif',
+      'Kalkulator biaya & DP otomatis',
+      'File config.js mudah dikustomisasi'
+    ],
+    techStack: ['HTML', 'CSS', 'GSAP', 'Lenis'],
+    image: '/projects/pesiar-trip/hero-screen.webp',
+    heroImage: '/projects/pesiar-trip/hero-screen.webp',
+    featured: true,
+    challenges: [
+      'Menyajikan antarmuka yang cepat, modern, dan mudah dipahami baik di desktop maupun smartphone.'
+    ],
+    solutions: [
+      'Membangun halaman statis ringan dengan aset teroptimasi, tipografi rapi, dan alur interaksi langsung.'
+    ],
+    businessImpacts: [
+      {
+        metric: 'Ringan',
+        title: 'Performa Cepat & Siap Pakai',
+        desc: 'Berjalan mulus tanpa ketergantungan backend berat sehingga mudah di-deploy dan dihemat biaya hostingnya.'
+      }
+    ],
+    gallery: [
+      {
+        title: 'Tampilan Utama',
+        desc: 'Tangkapan layar beranda Pesiar — Open Trip & Private Trip.',
+        image: '/projects/pesiar-trip/hero-screen.webp'
+      }
+    ]
+  },
+  {
+    id: 'sma-kartika',
+    slug: 'sma-kartika',
+    projectType: 'landing-page',
+    title: 'SMA Kartika — Profil Sekolah & SPMB',
+    client: 'SMA Kartika Pekalongan',
+    category: 'layanan-publik',
+    categoryLabel: 'Pendidikan & Sekolah',
+    badge: 'Live Demo · Website',
+    tagline: 'Website profil sekolah zero-dependency dengan sapaan nama personalisasi dan 7 jendela fitur lengkung.',
+    description: 'Profil sekolah & SPMB 2027/2028 bermotif batik kawung, 44 animasi CSS, dan 3 font WOFF2 lokal tanpa library JS eksternal.',
+    year: '2026',
+    location: 'Pekalongan, Jawa Tengah',
+    status: 'Live Demo',
+    hasDemo: true,
+    demoUrl: 'https://demo.svralabs.com/landing/sma-kartika',
+    iframeSource: 'https://demo.svralabs.com/demos/sma-kartika/index.html',
+    hasCaseStudy: true,
+    caseStudyUrl: '/project/sma-kartika',
+    metrics: [
+      { label: 'Animasi', value: '44 Keyframe' },
+      { label: 'Font', value: '3 WOFF2' },
+      { label: 'Stack', value: 'Zero-Dep' }
+    ],
+    features: [
+      'Sapaan hero personalisasi nama',
+      '7 jendela fitur lengkung interaktif',
+      'Informasi program, ekskul & SPMB'
+    ],
+    techStack: ['HTML', 'CSS', 'Vanilla JS'],
+    image: '/projects/sma-kartika/hero-screen.webp',
+    heroImage: '/projects/sma-kartika/hero-screen.webp',
+    featured: true,
+    challenges: [
+      'Menyajikan antarmuka yang cepat, modern, dan mudah dipahami baik di desktop maupun smartphone.'
+    ],
+    solutions: [
+      'Membangun halaman statis ringan dengan aset teroptimasi, tipografi rapi, dan alur interaksi langsung.'
+    ],
+    businessImpacts: [
+      {
+        metric: 'Ringan',
+        title: 'Performa Cepat & Siap Pakai',
+        desc: 'Berjalan mulus tanpa ketergantungan backend berat sehingga mudah di-deploy dan dihemat biaya hostingnya.'
+      }
+    ],
+    gallery: [
+      {
+        title: 'Tampilan Utama',
+        desc: 'Tangkapan layar beranda SMA Kartika — Profil Sekolah & SPMB.',
+        image: '/projects/sma-kartika/hero-screen.webp'
+      }
+    ]
+  },
+  {
+    id: 'laras-padang',
+    slug: 'laras-padang',
+    projectType: 'landing-page',
+    title: 'Laras — Nasi Padang Pekalongan',
+    client: 'Laras Nasi Padang',
+    category: 'fnb',
+    categoryLabel: 'F&B & Kuliner',
+    badge: 'Live Demo · Website',
+    tagline: 'Website rumah makan Padang dengan meja putar motif batik/songket dan mode malam/siang.',
+    description: 'Landing page kuliner bernuansa hijau zamrud gelap, siluet Mega Mendung, meja putar lauk, dan status jam buka live.',
+    year: '2026',
+    location: 'Pekalongan, Jawa Tengah',
+    status: 'Live Demo',
+    hasDemo: true,
+    demoUrl: 'https://demo.svralabs.com/landing/laras-padang',
+    iframeSource: 'https://demo.svralabs.com/demos/laras-padang/index.html',
+    hasCaseStudy: true,
+    caseStudyUrl: '/project/laras-padang',
+    metrics: [
+      { label: 'Ukuran', value: '50% Lebih Ringan' },
+      { label: 'Tema', value: 'Malam/Siang' },
+      { label: 'Menu', value: 'Meja Putar' }
+    ],
+    features: [
+      'Meja putar lauk interaktif',
+      'Badge status jam buka real-time',
+      'Link reservasi & Google Maps'
+    ],
+    techStack: ['HTML', 'CSS', 'GSAP', 'Lenis'],
+    image: '/projects/laras-padang/hero-screen.webp',
+    heroImage: '/projects/laras-padang/hero-screen.webp',
+    featured: true,
+    challenges: [
+      'Menyajikan antarmuka yang cepat, modern, dan mudah dipahami baik di desktop maupun smartphone.'
+    ],
+    solutions: [
+      'Membangun halaman statis ringan dengan aset teroptimasi, tipografi rapi, dan alur interaksi langsung.'
+    ],
+    businessImpacts: [
+      {
+        metric: 'Ringan',
+        title: 'Performa Cepat & Siap Pakai',
+        desc: 'Berjalan mulus tanpa ketergantungan backend berat sehingga mudah di-deploy dan dihemat biaya hostingnya.'
+      }
+    ],
+    gallery: [
+      {
+        title: 'Tampilan Utama',
+        desc: 'Tangkapan layar beranda Laras — Nasi Padang Pekalongan.',
+        image: '/projects/laras-padang/hero-screen.webp'
+      }
+    ]
+  },
+  {
+    id: 'senyum-dental',
+    slug: 'senyum-dental',
+    projectType: 'landing-page',
+    title: 'Senyum Dental — Studio Kesehatan Gigi',
+    client: 'Senyum Dental',
+    category: 'layanan-publik',
+    categoryLabel: 'Kesehatan & Klinik',
+    badge: 'Live Demo · Website',
+    tagline: 'Website klinik gigi modern & tenang dengan animasi karakter gigi, testimoni, dan alur booking.',
+    description: 'Landing page studio gigi dengan Manrope & Instrument Serif, 31 animasi CSS ringan, dan badge jadwal kosong.',
+    year: '2026',
+    location: 'Pekalongan, Jawa Tengah',
+    status: 'Live Demo',
+    hasDemo: true,
+    demoUrl: 'https://demo.svralabs.com/landing/senyum-dental',
+    iframeSource: 'https://demo.svralabs.com/demos/senyum-dental/index.html',
+    hasCaseStudy: true,
+    caseStudyUrl: '/project/senyum-dental',
+    metrics: [
+      { label: 'Animasi', value: '31 Keyframe' },
+      { label: 'Ukuran', value: '181 KB' },
+      { label: 'Stack', value: 'GSAP + Lenis' }
+    ],
+    features: [
+      'Tipografi Manrope & Instrument Serif',
+      'Badge rating & slot jadwal',
+      'Alur reservasi kunjungan tenang'
+    ],
+    techStack: ['HTML', 'CSS', 'GSAP', 'Lenis'],
+    image: '/projects/senyum-dental/hero-screen.webp',
+    heroImage: '/projects/senyum-dental/hero-screen.webp',
+    featured: true,
+    challenges: [
+      'Menyajikan antarmuka yang cepat, modern, dan mudah dipahami baik di desktop maupun smartphone.'
+    ],
+    solutions: [
+      'Membangun halaman statis ringan dengan aset teroptimasi, tipografi rapi, dan alur interaksi langsung.'
+    ],
+    businessImpacts: [
+      {
+        metric: 'Ringan',
+        title: 'Performa Cepat & Siap Pakai',
+        desc: 'Berjalan mulus tanpa ketergantungan backend berat sehingga mudah di-deploy dan dihemat biaya hostingnya.'
+      }
+    ],
+    gallery: [
+      {
+        title: 'Tampilan Utama',
+        desc: 'Tangkapan layar beranda Senyum Dental — Studio Kesehatan Gigi.',
+        image: '/projects/senyum-dental/hero-screen.webp'
+      }
+    ]
+  },
+  {
+    id: 'doom-showcase',
+    slug: 'doom-showcase',
+    projectType: 'landing-page',
+    title: 'DOOM — Penguasa Latveria Showcase',
+    client: 'Eksperimen Kreatif',
+    category: 'operasional',
+    categoryLabel: 'Kreatif & Showcase',
+    badge: 'Live Demo · Showcase',
+    tagline: 'Editorial fan-showcase bernuansa komik halftone, tipografi metalik, dan efek GSAP SplitText.',
+    description: 'Eksperimen desain editorial pop-culture neo-brutalist ultra-ringan 77 KB dengan GSAP 3.13 + Lenis.',
+    year: '2026',
+    location: 'Pekalongan, Jawa Tengah',
+    status: 'Live Demo',
+    hasDemo: true,
+    demoUrl: 'https://demo.svralabs.com/landing/doom-showcase',
+    iframeSource: 'https://demo.svralabs.com/demos/doom-showcase/index.html',
+    hasCaseStudy: true,
+    caseStudyUrl: '/project/doom-showcase',
+    metrics: [
+      { label: 'Ukuran', value: '77 KB' },
+      { label: 'Gaya', value: 'Halftone' },
+      { label: 'Stack', value: 'GSAP + Lenis' }
+    ],
+    features: [
+      'Header metalik & pola halftone',
+      'Panel komik mengambang',
+      'Animasi tipografi SplitText'
+    ],
+    techStack: ['HTML', 'CSS', 'GSAP', 'Lenis'],
+    image: '/projects/doom-showcase/hero-screen.webp',
+    heroImage: '/projects/doom-showcase/hero-screen.webp',
+    featured: true,
+    challenges: [
+      'Menyajikan antarmuka yang cepat, modern, dan mudah dipahami baik di desktop maupun smartphone.'
+    ],
+    solutions: [
+      'Membangun halaman statis ringan dengan aset teroptimasi, tipografi rapi, dan alur interaksi langsung.'
+    ],
+    businessImpacts: [
+      {
+        metric: 'Ringan',
+        title: 'Performa Cepat & Siap Pakai',
+        desc: 'Berjalan mulus tanpa ketergantungan backend berat sehingga mudah di-deploy dan dihemat biaya hostingnya.'
+      }
+    ],
+    gallery: [
+      {
+        title: 'Tampilan Utama',
+        desc: 'Tangkapan layar beranda DOOM — Penguasa Latveria Showcase.',
+        image: '/projects/doom-showcase/hero-screen.webp'
+      }
+    ]
   }
 ];
