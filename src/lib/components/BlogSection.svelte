@@ -38,8 +38,8 @@
       id: 'manajemen-fnb',
       category: 'F&B & Kafe',
       readTime: '4 menit baca',
-      title: 'Rahasia Manajemen F&B: Pantau Omzet Cabang Tanpa Harus Keliling',
-      excerpt: 'Pelajari cara mengotomatisasi laporan penjualan harian dari banyak cabang ke satu dashboard terpusat.',
+      title: 'Pantau Omzet Cabang Kafe Tanpa Harus Keliling',
+      excerpt: 'Cara menyatukan laporan penjualan harian dari banyak cabang ke satu layar.',
       image: '/blog/blog-2.webp',
       alt: 'Indonesian coffee shop interior',
       points: [
@@ -54,8 +54,8 @@
       id: 'stok-gudang',
       category: 'Grosir & Gudang',
       readTime: '4 menit baca',
-      title: 'Panduan Mengatur Stok Gudang Anti-Selisih untuk Grosir & F&B',
-      excerpt: 'Langkah praktis menerapkan sistem barcode dan pencatatan mutasi stok otomatis di bisnis lokal.',
+      title: 'Panduan Mengatur Stok Gudang Anti-Selisih',
+      excerpt: 'Langkah praktis menerapkan barcode dan pencatatan mutasi stok di bisnis lokal.',
       image: '/blog/blog-3.webp',
       alt: 'Indonesian F&B warehouse',
       points: [
@@ -67,6 +67,9 @@
       takeaway: 'Pencatatan stok yang disiplin memangkas risiko barang hilang dan mempercepat proses audit opname mingguan.'
     }
   ];
+
+  const leadArticle = articles[0];
+  const sideArticles = articles.slice(1);
 
   let blogRoot: HTMLElement;
   let headlineEl: HTMLElement;
@@ -94,72 +97,29 @@
       const entranceTl = gsap.timeline({
         scrollTrigger: {
           trigger: blogRoot,
-          start: 'top 82%',
+          start: 'top 78%',
           toggleActions: 'play none none none',
           once: true,
         },
-        defaults: { ease: 'power2.out' },
+        defaults: { ease: 'power3.out' },
       });
 
-      entranceTl.fromTo(
-        '.blog-kicker',
-        { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, duration: 0.5 },
-        0.05
-      );
-
-      entranceTl.fromTo(
-        '.blog-kicker-icon',
-        { opacity: 0, scale: 0.8 },
-        { opacity: 1, scale: 1, duration: 0.4 },
-        0.12
-      );
+      entranceTl.from('.blog-kicker', { opacity: 0, y: 12, duration: 0.45, clearProps: 'transform,opacity' }, 0);
 
       const words = headlineEl ? headlineEl.querySelectorAll('.blog-word') : [];
       if (words.length > 0) {
-        entranceTl.fromTo(
+        entranceTl.from(
           words,
-          { opacity: 0, y: '115%' },
-          { opacity: 1, y: '0%', duration: 0.75, stagger: 0.03, ease: 'power3.out' },
-          0.16
+          { opacity: 0, yPercent: 112, duration: 0.72, stagger: 0.04, clearProps: 'transform,opacity' },
+          0.08
         );
       }
 
-      entranceTl.fromTo(
-        '.blog-accent-text',
-        { scale: 0.96 },
-        { scale: 1, duration: 0.55, ease: 'back.out(1.5)' },
-        0.48
+      entranceTl.from(
+        '.blog-card',
+        { opacity: 0, y: 32, scale: 0.98, duration: 0.68, stagger: 0.12, clearProps: 'transform,opacity' },
+        0.28
       );
-
-      const cards = blogRoot ? blogRoot.querySelectorAll('.blog-card') : [];
-      if (cards.length >= 3) {
-        entranceTl.fromTo(
-          cards[0],
-          { opacity: 0, y: 55, scale: 0.92, rotate: -2.2 },
-          { opacity: 1, y: 0, scale: 1, rotate: 0, duration: 0.8, ease: 'back.out(1.3)' },
-          0.4
-        );
-        entranceTl.fromTo(
-          cards[1],
-          { opacity: 0, y: 65, scale: 0.92, rotate: 0 },
-          { opacity: 1, y: 0, scale: 1, rotate: 0, duration: 0.8, ease: 'back.out(1.3)' },
-          0.52
-        );
-        entranceTl.fromTo(
-          cards[2],
-          { opacity: 0, y: 55, scale: 0.92, rotate: 2.2 },
-          { opacity: 1, y: 0, scale: 1, rotate: 0, duration: 0.8, ease: 'back.out(1.3)' },
-          0.64
-        );
-      } else {
-        entranceTl.fromTo(
-          '.blog-card',
-          { opacity: 0, y: 55, scale: 0.92 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.8, stagger: 0.14, ease: 'back.out(1.3)' },
-          0.4
-        );
-      }
     }, blogRoot);
 
     return () => ctx.revert();
@@ -171,79 +131,127 @@
 <section
   id="blog"
   bind:this={blogRoot}
-  use:sectionLayeredParallax={{ bgSpeed: 0.45, contentSpeed: 0.16, fgSpeed: -0.25 }}
-  class="w-full relative flex flex-col justify-center items-center py-16 md:py-24 bg-surface overflow-hidden perspective-grid"
+  use:sectionLayeredParallax={{ bgSpeed: 0.4, contentSpeed: 0.14, fgSpeed: -0.2 }}
+  class="w-full relative flex flex-col justify-center items-center py-16 md:py-24 bg-surface-container-low border-t border-border-hairline overflow-hidden"
 >
-  <!-- Background Layer (data-depth="bg") -->
-  <div data-depth="bg" class="absolute inset-0 z-0 pointer-events-none opacity-30">
+  <div data-depth="bg" class="absolute inset-0 z-0 pointer-events-none opacity-25">
     <div class="absolute top-1/4 right-1/4 w-80 h-80 glow-orb-primary rounded-full"></div>
     <div class="absolute bottom-16 left-1/4 w-80 h-80 glow-orb-primary-fixed rounded-full"></div>
   </div>
 
-  <div class="section-depth-stage w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-gutter flex flex-col justify-center relative z-10">
-    <!-- Header (data-depth="content") -->
-    <div data-depth="content" class="text-center mb-10 md:mb-12 flex flex-col items-center">
-      <div class="blog-kicker inline-flex items-center space-x-2 bg-white px-4 py-1.5 rounded-full mb-4 border border-slate-200 shadow-[0_4px_14px_-2px_rgba(0,0,0,0.06)] select-none">
-        <span class="blog-kicker-icon material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">article</span>
-        <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-label-bold">WAWASAN &amp; ARTIKEL BISNIS</span>
-      </div>
+  <div class="section-depth-stage w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-gutter relative z-10">
 
-      <h2
-        bind:this={headlineEl}
-        class="blog-headline font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface max-w-3xl mx-auto tracking-tight"
-      >
-        <span class="inline-block overflow-hidden align-top"><span class="blog-word inline-block">Wawasan</span></span>
-        <span class="inline-block overflow-hidden align-top"><span class="blog-word inline-block">terbaru</span></span>
-        <span class="inline-block overflow-hidden align-top"><span class="blog-word inline-block">untuk</span></span>
-        <span class="inline-block overflow-hidden align-top"><span class="blog-word inline-block">otomasi</span></span>
-        <br class="hidden md:block" />
-        <span class="inline-block overflow-hidden align-top"><span class="blog-word inline-block italic text-primary font-light blog-accent-text">bisnis</span></span>
-        <span class="inline-block overflow-hidden align-top"><span class="blog-word inline-block italic text-primary font-light blog-accent-text">lokal.</span></span>
-      </h2>
+    <!-- Editorial Header -->
+    <div data-depth="content" class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12">
+      <div>
+        <div class="blog-kicker flex items-center gap-3 mb-3">
+          <span class="w-7 h-[2px] rounded-full bg-primary inline-block" aria-hidden="true"></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-primary font-semibold">Catatan Lapangan</span>
+        </div>
+        <h2
+          bind:this={headlineEl}
+          class="font-headline-lg-mobile md:font-headline-lg text-on-surface tracking-tight"
+        >
+          <span class="inline-block overflow-hidden align-top"><span class="blog-word inline-block">Artikel</span></span>
+          <span class="inline-block overflow-hidden align-top"><span class="blog-word inline-block">praktis</span></span>
+          <span class="inline-block overflow-hidden align-top"><span class="blog-word inline-block">untuk</span></span>
+          <span class="inline-block overflow-hidden align-top pr-1"><span class="blog-word inline-block italic font-light text-primary">bisnis</span></span>
+          <span class="inline-block overflow-hidden align-top pr-1.5"><span class="blog-word inline-block italic font-light text-primary">lokal.</span></span>
+        </h2>
+      </div>
+      <p class="text-sm text-text-muted max-w-sm leading-relaxed">
+        Ringkasan pendek soal kasir, kontrol stok, dan rapiin operasional harian.
+      </p>
     </div>
 
-    <!-- 3 Article Cards Grid (data-depth="foreground") -->
-    <div data-depth="foreground" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {#each articles as article}
-        <article
-          class="blog-card group flex flex-col bg-white rounded-[24px] border border-border-hairline p-4 sm:p-5 shadow-sm hover:shadow-[0_18px_38px_rgba(0,105,72,0.1)] hover:border-primary/30 transition-[box-shadow,border-color] duration-300 will-change-transform"
+    <!-- Asymmetric Magazine Feature Grid (7 cols Lead + 5 cols Stacked Side Notes) -->
+    <div data-depth="foreground" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Lead Article (7 cols) -->
+      <article class="blog-card lg:col-span-7 group bg-white rounded-[28px] border border-border-hairline overflow-hidden shadow-sm hover:shadow-[0_22px_45px_rgba(0,105,72,0.1)] hover:border-primary/30 transition-all duration-300 flex flex-col">
+        <button
+          type="button"
+          onclick={() => openArticle(leadArticle)}
+          class="text-left flex flex-col h-full w-full cursor-pointer bg-transparent border-0 p-4 sm:p-5"
         >
-          <button
-            type="button"
-            onclick={() => openArticle(article)}
-            class="text-left flex flex-col h-full w-full cursor-pointer bg-transparent border-0 p-0"
-          >
-            <div class="overflow-hidden rounded-2xl mb-4 relative border border-border-hairline aspect-video bg-surface-faint w-full">
-              <img
-                alt={article.alt}
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                src={article.image}
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-primary text-[10px] font-label-bold shadow-xs border border-border-hairline">
-                {article.category}
-              </span>
-            </div>
+          <div class="overflow-hidden rounded-2xl mb-5 relative border border-border-hairline aspect-[16/9] bg-surface-faint w-full">
+            <img
+              alt={leadArticle.alt}
+              width="512"
+              height="286"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              src={leadArticle.image}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-primary text-[11px] font-label-bold shadow-xs border border-border-hairline">
+              {leadArticle.category}
+            </span>
+          </div>
 
-            <h3 class="font-headline-md text-[18px] leading-snug font-semibold text-on-surface mb-2.5 group-hover:text-primary transition-colors">
-              {article.title}
-            </h3>
+          <h3 class="font-headline-md text-xl sm:text-2xl leading-snug font-semibold text-on-surface mb-3 group-hover:text-primary transition-colors">
+            {leadArticle.title}
+          </h3>
 
-            <p class="font-body-md text-[13.5px] text-text-muted mb-5 flex-grow leading-relaxed">
-              {article.excerpt}
-            </p>
+          <p class="font-body-md text-sm text-text-muted mb-6 flex-grow leading-relaxed max-w-xl">
+            {leadArticle.excerpt}
+          </p>
 
-            <div class="mt-auto pt-4 border-t border-border-hairline/60 w-full flex items-center justify-between">
-              <span class="inline-flex items-center gap-1 text-sm font-label-bold text-on-surface group-hover:text-primary transition-colors">
-                Baca Artikel
-                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-              </span>
-              <span class="text-[11px] font-label-sm text-text-muted">{article.readTime}</span>
-            </div>
-          </button>
-        </article>
-      {/each}
+          <div class="mt-auto pt-4 border-t border-border-hairline/70 w-full flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 text-sm font-label-bold text-on-surface group-hover:text-primary transition-colors">
+              Baca Ringkasan Lengkap
+              <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </span>
+            <span class="font-mono text-[11px] text-text-muted">{leadArticle.readTime}</span>
+          </div>
+        </button>
+      </article>
+
+      <!-- Side Stacked Articles (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        {#each sideArticles as article}
+          <article class="blog-card flex-1 group bg-white rounded-[24px] border border-border-hairline p-4 sm:p-5 shadow-xs hover:shadow-[0_18px_36px_rgba(0,105,72,0.09)] hover:border-primary/30 transition-all duration-300 flex flex-col">
+            <button
+              type="button"
+              onclick={() => openArticle(article)}
+              class="text-left flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4 h-full w-full cursor-pointer bg-transparent border-0 p-0"
+            >
+              <div class="overflow-hidden rounded-xl relative border border-border-hairline aspect-[16/10] sm:w-40 lg:w-full xl:w-40 shrink-0 bg-surface-faint">
+                <img
+                  alt={article.alt}
+                  width="512"
+                  height="286"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src={article.image}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="flex flex-col justify-between flex-1 min-w-0">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-mono text-[11px] font-semibold text-primary uppercase tracking-wider">{article.category}</span>
+                    <span class="font-mono text-[11px] text-text-muted shrink-0">{article.readTime}</span>
+                  </div>
+                  <h3 class="font-headline-md text-[17px] leading-snug font-semibold text-on-surface mb-2 group-hover:text-primary transition-colors">
+                    {article.title}
+                  </h3>
+                  <p class="font-body-md text-xs text-text-muted leading-relaxed line-clamp-2">
+                    {article.excerpt}
+                  </p>
+                </div>
+
+                <span class="mt-3 inline-flex items-center gap-1 text-xs font-label-bold text-on-surface group-hover:text-primary transition-colors">
+                  Baca Artikel
+                  <span class="material-symbols-outlined text-[15px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </span>
+              </div>
+            </button>
+          </article>
+        {/each}
+      </div>
+
     </div>
   </div>
 </section>
@@ -261,7 +269,7 @@
       type="button"
       onclick={closeArticle}
       aria-label="Tutup artikel"
-      class="absolute inset-0 w-full h-full bg-on-surface/75 backdrop-blur-sm border-0 cursor-default"
+      class="absolute inset-0 w-full h-full bg-black/75 backdrop-blur-sm border-0 cursor-default"
     ></button>
 
     <div class="relative z-10 bg-white rounded-[28px] border border-border-hairline shadow-2xl max-w-2xl w-full overflow-hidden max-h-[90vh] flex flex-col">
@@ -274,7 +282,7 @@
           type="button"
           onclick={closeArticle}
           aria-label="Tutup artikel"
-          class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-slate-200/80 text-on-surface flex items-center justify-center transition-colors cursor-pointer"
+          class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center transition-colors cursor-pointer"
         >
           <span class="material-symbols-outlined text-[18px]">close</span>
         </button>
@@ -282,7 +290,7 @@
 
       <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
         <div class="rounded-2xl overflow-hidden border border-border-hairline aspect-video bg-surface-faint">
-          <img src={activeArticle.image} alt={activeArticle.alt} class="w-full h-full object-cover" />
+          <img src={activeArticle.image} alt={activeArticle.alt} width="512" height="286" class="w-full h-full object-cover" />
         </div>
 
         <h3 class="font-headline-md text-xl sm:text-2xl font-bold text-on-surface leading-snug">
@@ -293,7 +301,7 @@
           {activeArticle.excerpt}
         </p>
 
-        <div class="bg-surface-container-low/55 rounded-2xl p-5 border border-surface-container-highest space-y-3">
+        <div class="bg-surface-container-low/70 rounded-2xl p-5 border border-border-hairline space-y-3">
           <p class="font-label-bold text-xs uppercase tracking-wider text-primary">Poin Penting di Lapangan:</p>
           <ul class="space-y-2.5">
             {#each activeArticle.points as point}
@@ -305,7 +313,7 @@
           </ul>
         </div>
 
-        <div class="p-4 rounded-2xl bg-primary/5 border border-primary/15">
+        <div class="p-4 rounded-2xl bg-primary/10 border border-primary/20">
           <p class="font-body-md text-xs sm:text-sm text-on-surface leading-relaxed font-medium">
             {activeArticle.takeaway}
           </p>

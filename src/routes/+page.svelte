@@ -44,6 +44,7 @@
   <meta property="og:url" content="https://www.svralabs.com/" />
   <meta property="og:image" content="https://www.svralabs.com/logo.png" />
   <link rel="canonical" href="https://www.svralabs.com/" />
+  <link rel="preload" as="image" href="/blue_sky_bg_1786188871421.webp" fetchpriority="high" />
   {@html `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@type": "LocalBusiness",

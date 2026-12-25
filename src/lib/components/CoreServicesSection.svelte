@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { tilt3D, magneticButton, sectionLayeredParallax, isReducedMotion } from '$lib/actions/gsapParallax';
+  import { magneticButton, sectionLayeredParallax, isReducedMotion } from '$lib/actions/gsapParallax';
 
   let servicesRoot: HTMLElement;
   let headlineEl: HTMLElement;
@@ -30,15 +30,7 @@
         0.05
       );
 
-      // 2. Hub Icon Fade & Settle
-      entranceTl.fromTo(
-        '.services-kicker-icon',
-        { opacity: 0, scale: 0.85 },
-        { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out' },
-        0.12
-      );
-
-      // 3. Headline Masked Kinetic Words
+      // 2. Headline Masked Kinetic Words
       const words = headlineEl ? headlineEl.querySelectorAll('.services-word') : [];
       if (words.length > 0) {
         entranceTl.fromTo(
@@ -98,7 +90,7 @@
   id="layanan"
   bind:this={servicesRoot}
   use:sectionLayeredParallax={{ bgSpeed: 0.45, contentSpeed: 0.16, fgSpeed: -0.28 }}
-  class="w-full relative flex flex-col justify-center items-center py-16 md:py-24 bg-surface overflow-hidden perspective-grid"
+  class="w-full relative flex flex-col justify-center items-center py-10 md:py-14 bg-surface overflow-hidden perspective-grid"
 >
   <!-- Background Layer (data-depth="bg") -->
   <div data-depth="bg" class="absolute inset-0 z-0 pointer-events-none opacity-30">
@@ -110,12 +102,11 @@
   <div class="section-depth-stage w-full max-w-6xl mx-auto px-gutter flex flex-col justify-center relative z-10">
     
     <!-- Header (data-depth="content") -->
-    <div data-depth="content" class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-12 gap-6">
-      <div class="max-w-2xl">
+    <div data-depth="content" class="flex flex-col md:flex-row justify-between items-start md:items-end mb-7 md:mb-9 gap-5">
+      <div class="max-w-3xl">
         <!-- Kicker Badge with Spring Drop -->
-        <div class="services-kicker inline-flex items-center space-x-2 bg-white px-4 py-1.5 rounded-full mb-4 border border-slate-200 shadow-[0_4px_14px_-2px_rgba(0,0,0,0.06)] select-none">
-          <span class="services-kicker-icon material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">hub</span>
-          <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-label-bold">SOLUSI UTAMA</span>
+        <div class="services-kicker inline-flex items-center rounded-full bg-white px-4 py-1.5 mb-3 border border-slate-200 shadow-[0_4px_14px_-2px_rgba(0,0,0,0.06)] select-none">
+          <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-label-bold">MODEL KERJA</span>
         </div>
 
         <!-- Masked Kinetic Word Reveal Headline -->
@@ -126,13 +117,11 @@
           <span class="inline-block overflow-hidden align-top"><span class="services-word inline-block">Tiga</span></span>
           <span class="inline-block overflow-hidden align-top"><span class="services-word inline-block">cara</span></span>
           <span class="inline-block overflow-hidden align-top"><span class="services-word inline-block">kerja</span></span>
-          <span class="inline-block overflow-hidden align-top"><span class="services-word inline-block">Svralabs</span></span>
-          <span class="inline-block overflow-hidden align-top"><span class="services-word inline-block">—</span></span>
+          <span class="inline-block overflow-hidden align-top"><span class="services-word inline-block">Svralabs,</span></span>
           <span class="inline-block overflow-hidden align-top"><span class="services-word inline-block">pilih</span></span>
           <span class="inline-block overflow-hidden align-top"><span class="services-word inline-block">yang</span></span>
           <span class="inline-block overflow-hidden align-top"><span class="services-word inline-block">paling</span></span>
           <span class="inline-block overflow-hidden align-top"><span class="services-word inline-block">cocok</span></span>
-          <br class="hidden md:block" />
           <span class="inline-block overflow-hidden align-top"><span class="services-word inline-block italic text-primary font-light services-accent-text">buat</span></span>
           <span class="inline-block overflow-hidden align-top"><span class="services-word inline-block italic text-primary font-light services-accent-text">bisnismu.</span></span>
         </h2>
@@ -158,30 +147,31 @@
       
       <!-- Service 1: Sistem Siap Pakai -->
       <div
-        use:tilt3D={{ maxTilt: 8, perspective: 1000, scale: 1.025, glare: true }}
-        class="service-card group relative bg-[#F8FAFC] rounded-[28px] p-6 md:p-7 border border-border-hairline flex flex-col justify-between h-full preserve-3d shadow-sm hover:shadow-[0_20px_45px_rgba(0,105,72,0.1)] transition-[box-shadow,border-color] duration-300 will-change-transform"
+        class="service-card group relative bg-[#F8FAFC] rounded-[24px] p-5 md:p-6 border border-border-hairline flex flex-col justify-between h-full shadow-sm hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(0,105,72,0.09)] hover:border-primary/30 transition-all duration-300 will-change-transform"
       >
         <div>
-          <div class="service-icon-box w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-border-hairline group-hover:scale-110 transition-transform duration-300">
-            <span class="material-symbols-outlined text-primary text-[24px]" style="font-variation-settings: 'FILL' 1;">point_of_sale</span>
+          <div class="flex items-center justify-between mb-4">
+            <div class="service-icon-box w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm border border-border-hairline group-hover:scale-105 transition-transform duration-300">
+              <span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">point_of_sale</span>
+            </div>
+            <span class="font-mono text-xs font-bold text-primary/70 tracking-wider">01</span>
           </div>
 
-          <h3 class="font-headline-md text-[21px] leading-tight font-semibold text-on-surface mb-3 group-hover:text-primary transition-colors">
+          <h3 class="font-headline-md text-[19px] leading-tight font-semibold text-on-surface mb-2 group-hover:text-primary transition-colors">
             Sistem Siap Pakai
           </h3>
 
-          <p class="font-body-md text-body-md text-text-muted mb-6 leading-relaxed">
+          <p class="font-body-md text-[13px] sm:text-sm text-text-muted mb-5 leading-relaxed">
             Cepat dan hemat. Tersedia live demo untuk sistem Laundry, Kasir Kopi Seruni, dan Belanja Bahan Warmindo. Langsung jalan tanpa nunggu dari nol.
           </p>
         </div>
 
-        <div class="pt-4 border-t border-border-hairline/60">
+        <div class="pt-3.5 border-t border-border-hairline/60">
           <a
             use:magneticButton={{ strength: 10 }}
             class="inline-flex items-center gap-2 bg-on-surface text-surface font-label-bold text-xs sm:text-sm rounded-full px-5 py-2.5 transition-colors duration-300 hover:bg-primary shadow-md"
             href="/portfolio?category=has-demo"
           >
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             Coba Live Demo
             <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
           </a>
@@ -190,24 +180,26 @@
 
       <!-- Service 2: Sistem Kustom -->
       <div
-        use:tilt3D={{ maxTilt: 8, perspective: 1000, scale: 1.025, glare: true }}
-        class="service-card group relative bg-[#F8FAFC] rounded-[28px] p-6 md:p-7 border border-border-hairline flex flex-col justify-between h-full preserve-3d shadow-sm hover:shadow-[0_20px_45px_rgba(0,105,72,0.1)] transition-[box-shadow,border-color] duration-300 will-change-transform"
+        class="service-card group relative bg-[#F8FAFC] rounded-[24px] p-5 md:p-6 border border-border-hairline flex flex-col justify-between h-full shadow-sm hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(0,105,72,0.09)] hover:border-primary/30 transition-all duration-300 will-change-transform"
       >
         <div>
-          <div class="service-icon-box w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-border-hairline group-hover:scale-110 transition-transform duration-300">
-            <span class="material-symbols-outlined text-primary text-[24px]" style="font-variation-settings: 'FILL' 1;">code</span>
+          <div class="flex items-center justify-between mb-4">
+            <div class="service-icon-box w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm border border-border-hairline group-hover:scale-105 transition-transform duration-300">
+              <span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">code</span>
+            </div>
+            <span class="font-mono text-xs font-bold text-primary/70 tracking-wider">02</span>
           </div>
 
-          <h3 class="font-headline-md text-[21px] leading-tight font-semibold text-on-surface mb-3 group-hover:text-primary transition-colors">
+          <h3 class="font-headline-md text-[19px] leading-tight font-semibold text-on-surface mb-2 group-hover:text-primary transition-colors">
             Sistem Kustom
           </h3>
 
-          <p class="font-body-md text-body-md text-text-muted mb-6 leading-relaxed">
-            Punya alur kerja unik yang gak cocok dengan aplikasi pasaran? Kami bangun sistem yang pas dengan cara kerja timmu — dari ritel, klinik, hingga pabrik.
+          <p class="font-body-md text-[13px] sm:text-sm text-text-muted mb-5 leading-relaxed">
+            Punya alur kerja unik yang nggak cocok dengan aplikasi pasaran? Kami bangun sesuai SOP timmu, mulai dari ritel, klinik, sampai pabrik.
           </p>
         </div>
 
-        <div class="pt-4 border-t border-border-hairline/60">
+        <div class="pt-3.5 border-t border-border-hairline/60">
           <a
             use:magneticButton={{ strength: 10 }}
             class="inline-flex items-center gap-2 bg-on-surface text-surface font-label-bold text-xs sm:text-sm rounded-full px-5 py-2.5 transition-colors duration-300 hover:bg-primary shadow-md"
@@ -221,24 +213,26 @@
 
       <!-- Service 3: Koneksi Cabang & Instansi -->
       <div
-        use:tilt3D={{ maxTilt: 8, perspective: 1000, scale: 1.025, glare: true }}
-        class="service-card group relative bg-[#F8FAFC] rounded-[28px] p-6 md:p-7 border border-border-hairline flex flex-col justify-between h-full preserve-3d shadow-sm hover:shadow-[0_20px_45px_rgba(0,105,72,0.1)] transition-[box-shadow,border-color] duration-300 will-change-transform"
+        class="service-card group relative bg-[#F8FAFC] rounded-[24px] p-5 md:p-6 border border-border-hairline flex flex-col justify-between h-full shadow-sm hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(0,105,72,0.09)] hover:border-primary/30 transition-all duration-300 will-change-transform"
       >
         <div>
-          <div class="service-icon-box w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-border-hairline group-hover:scale-110 transition-transform duration-300">
-            <span class="material-symbols-outlined text-primary text-[24px]" style="font-variation-settings: 'FILL' 1;">domain</span>
+          <div class="flex items-center justify-between mb-4">
+            <div class="service-icon-box w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm border border-border-hairline group-hover:scale-105 transition-transform duration-300">
+              <span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">domain</span>
+            </div>
+            <span class="font-mono text-xs font-bold text-primary/70 tracking-wider">03</span>
           </div>
 
-          <h3 class="font-headline-md text-[21px] leading-tight font-semibold text-on-surface mb-3 group-hover:text-primary transition-colors">
+          <h3 class="font-headline-md text-[19px] leading-tight font-semibold text-on-surface mb-2 group-hover:text-primary transition-colors">
             Koneksi Cabang &amp; Instansi
           </h3>
 
-          <p class="font-body-md text-body-md text-text-muted mb-6 leading-relaxed">
+          <p class="font-body-md text-[13px] sm:text-sm text-text-muted mb-5 leading-relaxed">
             Satukan operasional banyak cabang, kontrol gudang, hingga laporan keuangan dalam satu dashboard terpusat tanpa rekap ulang manual.
           </p>
         </div>
 
-        <div class="pt-4 border-t border-border-hairline/60">
+        <div class="pt-3.5 border-t border-border-hairline/60">
           <a
             use:magneticButton={{ strength: 10 }}
             class="inline-flex items-center gap-2 bg-on-surface text-surface font-label-bold text-xs sm:text-sm rounded-full px-5 py-2.5 transition-colors duration-300 hover:bg-primary shadow-md"

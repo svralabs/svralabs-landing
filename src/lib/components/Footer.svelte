@@ -6,15 +6,6 @@
 
   let footerRoot: HTMLElement;
   let headlineEl: HTMLElement;
-  let newsletterEmail = $state('');
-  let newsletterSubmitted = $state(false);
-
-  function handleNewsletterSubmit(e: Event) {
-    e.preventDefault();
-    if (!newsletterEmail.trim()) return;
-    newsletterSubmitted = true;
-    newsletterEmail = '';
-  }
 
   function navigateOrScroll(event: MouseEvent, targetId: string) {
     if (typeof window !== 'undefined' && window.location.pathname === '/') {
@@ -126,7 +117,6 @@
       <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
         <!-- Top Tag (data-depth="foreground") -->
         <div data-depth="foreground" class="footer-kicker inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/20 mb-5 shadow-sm select-none">
-          <span class="material-symbols-outlined text-[16px] text-primary-fixed" style="font-variation-settings: 'FILL' 1;">star</span>
           <span class="font-label-sm text-label-sm uppercase tracking-widest text-white/90 font-label-bold">KONSULTASI GRATIS</span>
         </div>
 
@@ -147,7 +137,7 @@
           </h2>
 
           <p class="footer-desc font-body-lg text-body-lg text-white/75 mb-7 max-w-xl mx-auto leading-relaxed">
-            Ceritakan tantangan operasional bisnismu. Kami siap bantu rancang sistem yang pas — tanpa ribet, tanpa mahal.
+            Ceritakan kendala harian usahamu. Kami bantu susun sistem yang pas, jelas biayanya, dan langsung bisa dipakai tim.
           </p>
         </div>
 
@@ -158,7 +148,7 @@
             href="https://wa.me/6285158418944?text=Halo%20Svralabs,%20saya%20ingin%20konsultasi%20mengenai%20sistem%20digitalisasi%20bisnis."
             target="_blank"
             rel="noopener noreferrer"
-            class="bg-primary text-on-primary font-label-bold text-sm py-3.5 px-8 rounded-full transition-all duration-300 shadow-xl hover:shadow-primary/30 inline-flex items-center gap-2 hover:bg-primary-container cursor-pointer"
+            class="bg-primary text-on-primary font-label-bold text-sm py-3.5 px-8 rounded-full transition-all duration-300 shadow-xl hover:shadow-primary/30 inline-flex items-center gap-2 hover:brightness-110 cursor-pointer"
           >
             <span class="material-symbols-outlined text-[20px]">chat</span>
             Jadwalkan Konsultasi Gratis
@@ -178,7 +168,7 @@
           href="/#hero"
           onclick={(e) => navigateOrScroll(e, 'hero')}
         >
-          <img src="/logo.webp" alt="svralabs" class="h-8 w-auto object-contain" />
+          <img src="/logo.webp" alt="svralabs" width="776" height="250" loading="lazy" decoding="async" class="brand-logo h-8 w-auto object-contain" />
         </a>
 
         <p class="font-body-md text-sm text-text-muted leading-relaxed">
@@ -186,40 +176,35 @@
         </p>
 
         <div>
-          <h3 class="font-inter text-sm font-semibold text-on-surface mb-3">Dapatkan insight digitalisasi bisnis</h3>
-          <form action="#" class="flex gap-2" onsubmit={handleNewsletterSubmit}>
-            <label class="sr-only" for="email-address">Alamat Email</label>
-            <input
-              autocomplete="email"
-              bind:value={newsletterEmail}
-              class="min-w-0 flex-auto rounded-full border border-border-hairline bg-[#F3F4F6] px-4 py-2.5 text-on-surface text-sm font-inter focus:ring-2 focus:ring-primary focus:outline-none"
-              id="email-address"
-              name="email"
-              placeholder="Masukkan email kamu"
-              required
-              type="email"
-            />
-            <button
+          <h3 class="font-body-md text-sm font-semibold text-on-surface mb-3">Butuh estimasi cepat?</h3>
+          <p class="font-body-md text-xs text-text-muted leading-relaxed mb-3">
+            Kirim kebutuhan singkat lewat WhatsApp tanpa mengisi form panjang.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <a
               use:magneticButton={{ strength: 8 }}
-              class="flex-none rounded-full bg-on-surface px-5 py-2.5 text-sm font-semibold text-surface hover:bg-primary transition-colors duration-200 font-inter cursor-pointer"
-              type="submit"
+              href="https://wa.me/6285158418944?text=Halo%20Svralabs%2C%20saya%20ingin%20tanya%20estimasi%20sistem%20atau%20website."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-full bg-on-surface px-4 py-2 text-xs font-semibold text-surface hover:bg-primary transition-colors duration-200 font-body-md"
             >
-              Kirim
-            </button>
-          </form>
-          {#if newsletterSubmitted}
-            <p class="mt-2.5 text-xs font-label-bold text-primary flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-[15px]">check_circle</span>
-              <span>Terima kasih! Insight terbaru akan kami kirimkan ke email kamu.</span>
-            </p>
-          {/if}
+              <span class="material-symbols-outlined text-[15px]">chat</span>
+              Chat WhatsApp
+            </a>
+            <a
+              href="/portfolio"
+              class="inline-flex items-center gap-1.5 rounded-full bg-surface-container px-4 py-2 text-xs font-semibold text-on-surface hover:bg-surface-container-high transition-colors duration-200 font-body-md"
+            >
+              Katalog Demo
+            </a>
+          </div>
         </div>
       </div>
 
       <!-- Navigation Columns -->
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-8 md:gap-16">
         <div>
-          <h3 class="font-inter text-sm font-semibold uppercase tracking-wider text-on-surface mb-4">Navigasi</h3>
+          <h3 class="font-body-md text-sm font-semibold uppercase tracking-wider text-on-surface mb-4">Navigasi</h3>
           <ul class="space-y-3 font-body-md text-sm">
             <li><a class="text-text-muted hover:text-primary transition-colors" href="/#hero" onclick={(e) => navigateOrScroll(e, 'hero')}>Beranda</a></li>
             <li><a class="text-text-muted hover:text-primary transition-colors" href="/#solusi" onclick={(e) => navigateOrScroll(e, 'solusi')}>Solusi</a></li>
@@ -232,9 +217,9 @@
         </div>
 
         <div>
-          <h3 class="font-inter text-sm font-semibold uppercase tracking-wider text-on-surface mb-4">Portofolio &amp; Demo</h3>
+          <h3 class="font-body-md text-sm font-semibold uppercase tracking-wider text-on-surface mb-4">Portofolio &amp; Demo</h3>
           <ul class="space-y-3 font-body-md text-sm">
-            <li><a class="text-primary font-bold hover:underline flex items-center gap-1" href="/portfolio">Semua Project &amp; Demo <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a></li>
+            <li><a class="text-primary font-bold hover:underline inline-flex items-center gap-1 whitespace-nowrap" href="/portfolio">Semua Project &amp; Demo <span class="material-symbols-outlined text-[14px]">arrow_forward</span></a></li>
             <li><a class="text-text-muted hover:text-primary transition-colors" href="/project/puskesmas-wonokerto">Puskesmas Wonokerto (EMR)</a></li>
             <li><a class="text-text-muted hover:text-primary transition-colors" href="/project/pos-wonopringgo">Toko Konveksi Wonopringgo</a></li>
             <li><a class="text-text-muted hover:text-primary transition-colors" href="/project/kopi-seruni">Toko Kopi Seruni (POS F&amp;B)</a></li>
@@ -245,7 +230,7 @@
         </div>
 
         <div>
-          <h3 class="font-inter text-sm font-semibold uppercase tracking-wider text-on-surface mb-4">Kontak</h3>
+          <h3 class="font-body-md text-sm font-semibold uppercase tracking-wider text-on-surface mb-4">Kontak</h3>
           <ul class="space-y-3 font-body-md text-sm">
             <li><a class="text-text-muted hover:text-primary transition-colors" href="https://wa.me/6285158418944" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
             <li><a class="text-text-muted hover:text-primary transition-colors" href="mailto:svralabs@gmail.com">svralabs@gmail.com</a></li>
@@ -262,7 +247,7 @@
   <div class="w-full max-w-6xl mx-auto pt-6 mt-6 border-t border-border-hairline/70 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-700 relative z-10 gap-4">
     <p class="text-slate-700 font-medium">&copy; {new Date().getFullYear()} Svralabs. Hak cipta dilindungi.</p>
     <div class="flex gap-6">
-      <a href="#kontak" class="text-slate-700 font-medium hover:text-primary transition-colors">Privasi &amp; Syarat Ketentuan</a>
+      <a href="/privasi" class="text-slate-700 font-medium hover:text-primary transition-colors">Privasi &amp; Syarat Ketentuan</a>
     </div>
   </div>
 </footer>

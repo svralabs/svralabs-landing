@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   /* Colors */
@@ -21,7 +22,7 @@
   --color-on-primary: #ffffff;
   --color-on-secondary-container: #636262;
   --color-tertiary: #006947;
-  --color-surface-container-highest: #dce2f3;
+  --color-surface-container-highest: #d9e2dd;
   --color-primary-fixed-dim: #68dba9;
   --color-surface-tint: #006c4a;
   --color-on-error-container: #93000a;
@@ -31,20 +32,20 @@
   --color-error: #ba1a1a;
   --color-primary: #006948;
   --color-primary-container: #00855d;
-  --color-surface-container: #e7eefe;
+  --color-surface-container: #eff4f1;
   --color-background: #ffffff;
   --color-surface-bright: #ffffff;
   --color-surface: #ffffff;
   --color-tertiary-container: #00855b;
   --color-secondary: #5f5e5e;
   --color-secondary-fixed: #e5e2e1;
-  --color-surface-container-low: #f0f3ff;
+  --color-surface-container-low: #f7faf8;
   --color-secondary-fixed-dim: #c8c6c5;
   --color-on-primary-container: #f5fff7;
   --color-on-tertiary-fixed-variant: #005236;
   --color-on-secondary-fixed-variant: #474646;
-  --color-surface-container-high: #e2e8f8;
-  --color-surface-variant: #dce2f3;
+  --color-surface-container-high: #e4ebe7;
+  --color-surface-variant: #dfe7e3;
   --color-tertiary-fixed-dim: #4edea3;
   --color-outline-variant: #bccac0;
   --color-inverse-primary: #68dba9;
@@ -79,7 +80,6 @@
   --font-label-bold: 'Plus Jakarta Sans', sans-serif;
   --font-headline-lg-mobile: 'Playfair Display', serif;
   --font-headline-md: 'Playfair Display', serif;
-  --font-inter: 'Inter', sans-serif;
 
   /* Fluid laptop-calibrated typographic scale (natural 80%-like balance at 100% browser zoom) */
   --font-size-h2: clamp(1.85rem, 2.5vw, 2.35rem);
@@ -197,7 +197,181 @@
   body {
     background-color: var(--color-surface);
     color: var(--color-on-surface);
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
+}
+
+/* ─── Obsidian Emerald Dark Mode Design System ─── */
+:root.dark {
+  color-scheme: dark;
+  --color-surface: #080f0c;
+  --color-background: #080f0c;
+  --color-surface-bright: #121d17;
+  --color-surface-container-lowest: #0b1310;
+  --color-surface-container-low: #0f1914;
+  --color-surface-container: #14221b;
+  --color-surface-container-high: #1b2b23;
+  --color-surface-container-highest: #23362c;
+  --color-surface-faint: #0e1713;
+  --color-on-surface: #e8f2ec;
+  --color-on-background: #e8f2ec;
+  --color-on-surface-variant: #a9bdb2;
+  --color-text-muted: #93a89d;
+  --color-outline: #6c8075;
+  --color-outline-variant: rgba(212, 238, 224, 0.16);
+  --color-border-hairline: rgba(212, 238, 224, 0.12);
+  --color-primary: #34d399;
+  --color-primary-container: #059669;
+  --color-on-primary: #041e15;
+  --color-primary-fixed: #0f3225;
+  --color-primary-fixed-dim: #1c5741;
+  --color-on-primary-fixed: #86f5c6;
+  --color-on-primary-fixed-variant: #6ee7b7;
+  --color-on-primary-container: #f0fdf7;
+  --color-secondary-container: #1f2e26;
+  --color-on-secondary-container: #c5d6cc;
+  --color-near-black: #0f1814;
+  --color-inverse-surface: #e8f2ec;
+  --color-inverse-on-surface: #080f0c;
+}
+
+/* Brand logo stays razor sharp on dark obsidian surfaces */
+:root.dark .brand-logo {
+  filter: brightness(0) invert(0.95);
+}
+
+/* Hero sky & clouds transformed into moody midnight forest atmosphere */
+:root.dark .hero-sky-bg {
+  filter: brightness(0.28) saturate(1.15) hue-rotate(10deg);
+  opacity: 0.9 !important;
+}
+
+:root.dark .cloud-layer {
+  opacity: 0.24 !important;
+  filter: brightness(0.45) contrast(1.2) saturate(0.75) drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
+}
+
+:root.dark .hero-sun-bloom {
+  background: radial-gradient(
+    ellipse 58% 50% at 74% 12%,
+    rgba(52, 211, 153, 0.22) 0%,
+    rgba(16, 185, 129, 0.10) 38%,
+    rgba(12, 74, 110, 0.08) 62%,
+    transparent 80%
+  );
+}
+
+:root.dark .hero-grain-overlay {
+  background-image: radial-gradient(rgba(232, 242, 236, 0.045) 0.65px, transparent 0.65px);
+}
+
+/* Seamless dark remaps for hardcoded Tailwind light utility classes across components */
+:root.dark .bg-white { background-color: #0e1713 !important; }
+:root.dark .bg-white\/95 { background-color: rgba(14, 23, 19, 0.95) !important; }
+:root.dark .bg-white\/92 { background-color: rgba(14, 23, 19, 0.92) !important; }
+:root.dark .bg-white\/90 { background-color: rgba(14, 23, 19, 0.90) !important; }
+:root.dark .bg-white\/85 { background-color: rgba(14, 23, 19, 0.85) !important; }
+:root.dark .bg-white\/80 { background-color: rgba(14, 23, 19, 0.80) !important; }
+:root.dark .bg-white\/70 { background-color: rgba(14, 23, 19, 0.72) !important; }
+:root.dark .bg-white\/60 { background-color: rgba(14, 23, 19, 0.64) !important; }
+:root.dark .bg-\[\#F8FAFC\],
+:root.dark .bg-\[\#F8F9FA\] { background-color: #101914 !important; }
+:root.dark .bg-slate-50,
+:root.dark .bg-slate-50\/90,
+:root.dark .bg-slate-50\/50,
+:root.dark .bg-slate-50\/30 { background-color: #111c17 !important; }
+:root.dark .bg-slate-100,
+:root.dark .bg-slate-100\/95 { background-color: #16231d !important; }
+:root.dark .bg-slate-200\/80,
+:root.dark .bg-slate-200 { background-color: #1e2f27 !important; }
+:root.dark .hover\:bg-slate-50:hover,
+:root.dark .hover\:bg-slate-200\/80:hover { background-color: #1b2a23 !important; }
+
+/* Dark gradient horizon fogs (no white seam bands!) */
+:root.dark .from-white {
+  --tw-gradient-from: #080f0c var(--tw-gradient-from-position) !important;
+}
+:root.dark .via-white\/80 {
+  --tw-gradient-via: rgba(8, 15, 12, 0.80) var(--tw-gradient-via-position) !important;
+}
+:root.dark .via-white\/70 {
+  --tw-gradient-via: rgba(8, 15, 12, 0.70) var(--tw-gradient-via-position) !important;
+}
+:root.dark .to-white {
+  --tw-gradient-to: #080f0c var(--tw-gradient-to-position) !important;
+}
+:root.dark .from-slate-50 {
+  --tw-gradient-from: #0e1813 var(--tw-gradient-from-position) !important;
+}
+:root.dark .to-slate-50 {
+  --tw-gradient-to: #0e1813 var(--tw-gradient-to-position) !important;
+}
+:root.dark .from-on-surface\/40 {
+  --tw-gradient-from: rgba(0, 0, 0, 0.65) var(--tw-gradient-from-position) !important;
+}
+
+/* Text & border legibility inside hardcoded slate mockups */
+:root.dark .text-slate-900,
+:root.dark .text-slate-800 { color: #e8f2ec !important; }
+:root.dark .text-slate-700,
+:root.dark .text-slate-600 { color: #b5c7bd !important; }
+:root.dark .text-slate-500 { color: #8fa599 !important; }
+:root.dark .border-slate-100,
+:root.dark .border-slate-200,
+:root.dark .border-slate-200\/90,
+:root.dark .border-slate-200\/80,
+:root.dark .border-slate-200\/70,
+:root.dark .border-slate-200\/60,
+:root.dark .border-slate-300,
+:root.dark .border-white\/90,
+:root.dark .border-white\/50,
+:root.dark .border-white\/40,
+:root.dark .border-white\/30 { border-color: rgba(212, 238, 224, 0.13) !important; }
+
+/* Ensure dark pine text on bright luminous emerald primary buttons & pills */
+:root.dark .bg-primary.text-white,
+:root.dark .bg-primary-container.text-white { color: #041e15 !important; }
+:root.dark .bg-primary .text-white { color: #041e15 !important; }
+:root.dark .bg-emerald-50,
+:root.dark .bg-emerald-50\/70 { background-color: rgba(16, 185, 129, 0.14) !important; }
+:root.dark .text-emerald-700,
+:root.dark .text-emerald-800 { color: #6ee7b7 !important; }
+:root.dark .border-emerald-200,
+:root.dark .border-emerald-200\/70,
+:root.dark .border-emerald-200\/60 { border-color: rgba(52, 211, 153, 0.28) !important; }
+:root.dark .bg-blue-50,
+:root.dark .bg-blue-50\/70 { background-color: rgba(59, 130, 246, 0.14) !important; }
+:root.dark .text-blue-700,
+:root.dark .text-blue-800 { color: #93c5fd !important; }
+:root.dark .border-blue-200,
+:root.dark .border-blue-200\/70 { border-color: rgba(96, 165, 250, 0.28) !important; }
+:root.dark .bg-sky-50 { background-color: rgba(14, 165, 233, 0.14) !important; }
+:root.dark .text-sky-700 { color: #7dd3fc !important; }
+:root.dark .border-sky-200 { border-color: rgba(56, 189, 248, 0.28) !important; }
+:root.dark .bg-amber-50,
+:root.dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.16) !important; }
+:root.dark .text-amber-700,
+:root.dark .text-amber-800 { color: #fcd34d !important; }
+:root.dark .border-amber-200 { border-color: rgba(251, 191, 36, 0.28) !important; }
+:root.dark .bg-red-100 { background-color: rgba(239, 68, 68, 0.18) !important; }
+:root.dark .text-red-700 { color: #fca5a5 !important; }
+
+/* Preserve white text on dark gradient banners (Footer CTA, Dark Bento card) */
+:root.dark .footer-cta-card .text-white,
+:root.dark .bento-dark-card .text-white { color: #f2f8f5 !important; }
+:root.dark .footer-cta-card .bg-white\/15 { background-color: rgba(255, 255, 255, 0.10) !important; }
+:root.dark .glass-panel {
+  background: rgba(14, 23, 19, 0.72);
+  border-color: rgba(212, 238, 224, 0.12);
+}
+:root.dark .glow-orb-primary {
+  background: radial-gradient(circle at center, rgba(52, 211, 153, 0.18) 0%, rgba(16, 185, 129, 0.08) 38%, transparent 72%);
+}
+:root.dark .glow-orb-primary-fixed {
+  background: radial-gradient(circle at center, rgba(16, 185, 129, 0.14) 0%, rgba(5, 150, 105, 0.06) 40%, transparent 72%);
+}
+:root.dark .glow-orb-primary-fixed-dim {
+  background: radial-gradient(circle at center, rgba(52, 211, 153, 0.14) 0%, rgba(16, 185, 129, 0.05) 40%, transparent 72%);
 }
 
 .glass-panel {
@@ -273,6 +447,66 @@
   direction: ltr;
   -webkit-font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
+}
+
+/* Soft volumetric sky cloud drift animations (GPU transform only) */
+@keyframes cloud-drift-right {
+  0% { transform: translate3d(-12%, 0, 0); }
+  50% { transform: translate3d(12%, -6px, 0); }
+  100% { transform: translate3d(-12%, 0, 0); }
+}
+
+@keyframes cloud-drift-left {
+  0% { transform: translate3d(10%, 0, 0); }
+  50% { transform: translate3d(-10%, 5px, 0); }
+  100% { transform: translate3d(10%, 0, 0); }
+}
+
+@keyframes cloud-drift-slow {
+  0% { transform: translate3d(-6%, 0, 0) scale(1); }
+  50% { transform: translate3d(6%, -4px, 0) scale(1.03); }
+  100% { transform: translate3d(-6%, 0, 0) scale(1); }
+}
+
+.cloud-layer {
+  will-change: transform;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 24px rgba(38, 86, 134, 0.10));
+}
+
+.cloud-puff-1 {
+  animation: cloud-drift-right 34s ease-in-out infinite;
+}
+
+.cloud-puff-2 {
+  animation: cloud-drift-left 42s ease-in-out infinite;
+}
+
+.cloud-puff-3 {
+  animation: cloud-drift-slow 50s ease-in-out infinite;
+}
+
+.hero-sun-bloom {
+  background: radial-gradient(
+    ellipse 55% 48% at 76% 12%,
+    rgba(255, 250, 232, 0.72) 0%,
+    rgba(255, 245, 214, 0.28) 38%,
+    rgba(196, 229, 255, 0.08) 62%,
+    transparent 78%
+  );
+}
+
+.hero-grain-overlay {
+  background-image: radial-gradient(rgba(17, 24, 39, 0.045) 0.65px, transparent 0.65px);
+  background-size: 4px 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-puff-1,
+  .cloud-puff-2,
+  .cloud-puff-3 {
+    animation: none;
+  }
 }
 
 

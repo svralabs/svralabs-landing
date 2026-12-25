@@ -15,144 +15,119 @@
   onMount(() => {
     if (typeof window === 'undefined' || isReducedMotion()) return;
 
-    // Fast, buttery-smooth entrance timeline that settles in < 0.6s
+    // Sharp, unified start sequence: kicker -> full headline words -> subtitle -> CTAs -> dashboard card
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-      // 1. Top Pill Tag Badge: gentle rise
+      // 1. Top Eyebrow & Hairline Rule
       tl.from(
         '.hero-badge-tag',
-        { opacity: 0, y: -12, duration: 0.45 },
-        0.02
+        { opacity: 0, y: -12, duration: 0.45, clearProps: 'transform,opacity' },
+        0.04
       );
-
-      // 2. Accent Text Subtle Composite Pulse (GPU only, zero filter repaint)
-      tl.fromTo(
-        '.hero-accent-text',
-        { scale: 0.96, y: 4 },
-        {
-          scale: 1,
-          y: 0,
-          duration: 0.55,
-          ease: 'back.out(1.6)',
-        },
-        0.12
-      );
-
-      // 3. CTA Buttons: immediate fast reveal
       tl.from(
-        '.hero-cta-btn',
-        { opacity: 0, y: 16, duration: 0.45, stagger: 0.06 },
+        '.hero-eyebrow-rule',
+        { scaleX: 0, transformOrigin: 'center center', duration: 0.45, clearProps: 'transform' },
         0.08
       );
 
-      // 4. Main Dashboard Card: responsive smooth lift
+      // 2. ALL Headline Words (masked vertical wipe)
+      tl.from(
+        '.hero-word',
+        {
+          yPercent: 112,
+          opacity: 0,
+          duration: 0.62,
+          stagger: 0.045,
+          clearProps: 'transform,opacity',
+        },
+        0.10
+      );
+
+      // 3. Subtitle paragraph
+      tl.from(
+        '.hero-subtitle',
+        { opacity: 0, y: 16, duration: 0.5, clearProps: 'transform,opacity' },
+        0.28
+      );
+
+      // 4. CTA Buttons
+      tl.from(
+        '.hero-cta-btn',
+        { opacity: 0, y: 16, duration: 0.45, stagger: 0.07, clearProps: 'transform,opacity' },
+        0.34
+      );
+
+      // 5. Main Dashboard Card
       tl.from(
         '.hero-card-container',
-        { opacity: 0, y: 28, duration: 0.55 },
-        0.12
+        { opacity: 0, y: 28, duration: 0.58, clearProps: 'transform,opacity' },
+        0.38
       );
 
-      // 5. Metric summary cards inside dashboard
+      // 6. Metric summary cards inside dashboard
       tl.from(
         '.hero-metric-card',
-        { opacity: 0, y: 12, duration: 0.4, stagger: 0.05 },
-        0.2
+        { opacity: 0, y: 12, duration: 0.4, stagger: 0.05, clearProps: 'transform,opacity' },
+        0.48
       );
 
-      // 6. Revenue Chart Bars Staggered Growth from bottom
+      // 7. Revenue Chart Bars Staggered Growth from bottom
       tl.fromTo(
         '.hero-chart-bar',
         { scaleY: 0, opacity: 0 },
         { scaleY: 1, opacity: 1, duration: 0.55, stagger: 0.03, ease: 'back.out(1.4)' },
-        0.25
+        0.52
       );
 
-      // 7. "Hari Ini" Tooltip Badge Pop
+      // 8. "Hari Ini" Tooltip Badge Pop
       tl.from(
         '.hero-chart-tooltip',
-        { opacity: 0, scale: 0.6, y: 4, duration: 0.35, ease: 'back.out(1.8)' },
-        0.35
+        { opacity: 0, scale: 0.7, y: 4, duration: 0.35, ease: 'back.out(1.8)', clearProps: 'transform,opacity' },
+        0.62
       );
 
-      // 8. Left Floating Badge ("Pembayaran Berhasil" QRIS) Entrance
+      // 9. Left Floating Badge ("Pembayaran Berhasil" QRIS) Entrance
       tl.from(
         '.hero-badge-entrance-qris',
-        { opacity: 0, x: -30, y: 15, duration: 0.55, ease: 'back.out(1.4)' },
-        0.28
+        { opacity: 0, x: -28, y: 14, duration: 0.52, ease: 'power3.out', clearProps: 'transform,opacity' },
+        0.54
       );
 
-      // 9. QRIS Checkmark Icon Pop
+      // 10. QRIS Checkmark Icon Pop
       tl.from(
         '.hero-qris-icon',
-        { scale: 0, duration: 0.35, ease: 'back.out(2)' },
-        0.38
+        { scale: 0, duration: 0.32, ease: 'back.out(2)', clearProps: 'transform' },
+        0.64
       );
 
-      // 10. Right Floating Badge ("Data Sinkronisasi") Entrance
+      // 11. Right Floating Badge ("Data Sinkronisasi") Entrance
       tl.from(
         '.hero-badge-entrance-sync',
-        { opacity: 0, x: 30, y: 15, duration: 0.55, ease: 'back.out(1.4)' },
-        0.32
+        { opacity: 0, x: 28, y: 14, duration: 0.52, ease: 'power3.out', clearProps: 'transform,opacity' },
+        0.58
       );
 
-      // 11. Sync Bolt Icon Flash/Pop
+      // 12. Sync Bolt Icon Flash/Pop
       tl.from(
         '.hero-sync-icon',
-        { scale: 0, duration: 0.35, ease: 'back.out(2)' },
-        0.42
+        { scale: 0, duration: 0.32, ease: 'back.out(2)', clearProps: 'transform' },
+        0.68
       );
 
-      // 12. Sync Progress Bar Fill-in (GPU scaleX, zero layout width thrashing)
+      // 13. Sync Progress Bar Fill-in (GPU scaleX)
       tl.fromTo(
         '.hero-sync-progress-bar',
         { scaleX: 0 },
-        { scaleX: 1, duration: 0.7, ease: 'power2.out' },
-        0.45
+        { scaleX: 1, duration: 0.65, ease: 'power2.out' },
+        0.70
       );
 
-      // 12b. Animated Revenue & Transaction Count-up
-      const revObj = { val: 850 };
-      const revEl = heroRoot.querySelector('.hero-revenue-num');
-      if (revEl) {
-        tl.to(
-          revObj,
-          {
-            val: 1245,
-            duration: 0.9,
-            ease: 'power2.out',
-            onUpdate: () => {
-              const millions = Math.floor(revObj.val / 10);
-              const hundredThousands = revObj.val % 10;
-              revEl.textContent = `Rp ${millions}.${hundredThousands}00.000`;
-            }
-          },
-          0.2
-        );
-      }
-
-      const txObj = { val: 920 };
-      const txEl = heroRoot.querySelector('.hero-tx-num');
-      if (txEl) {
-        tl.to(
-          txObj,
-          {
-            val: 1482,
-            duration: 0.85,
-            ease: 'power2.out',
-            onUpdate: () => {
-              txEl.textContent = Math.round(txObj.val).toLocaleString('id-ID');
-            }
-          },
-          0.24
-        );
-      }
-
-      // 13. Glow Orbs Breathing expansion
+      // 14. Glow Orbs Breathing expansion
       tl.from(
         '.hero-glow-orb',
-        { opacity: 0, scale: 0.8, duration: 0.8 },
-        0.1
+        { opacity: 0, scale: 0.85, duration: 0.75 },
+        0.06
       );
     }, heroRoot);
 
@@ -164,14 +139,59 @@
   id="hero"
   bind:this={heroRoot}
   use:sectionLayeredParallax={{ bgSpeed: 0.6, contentSpeed: 0.3, fgSpeed: -0.5 }}
-  class="min-h-screen w-full relative flex flex-col justify-between items-center pt-[76px] sm:pt-[80px] md:pt-[84px] pb-6 md:pb-8 px-4 sm:px-6 md:px-gutter overflow-hidden perspective-grid bg-white"
+  class="min-h-screen w-full relative flex flex-col justify-between items-center pt-[104px] sm:pt-[110px] md:pt-[116px] pb-6 md:pb-8 px-4 sm:px-6 md:px-gutter overflow-hidden perspective-grid bg-surface"
 >
   <!-- Layer 1: Background Sky & Atmosphere (data-depth="bg") -->
   <div
     data-depth="bg"
-    class="absolute inset-0 z-0 pointer-events-none opacity-90 select-none will-change-transform"
-    style="background-image: url('/blue_sky_bg_1786188871421.webp'); background-size: cover; background-position: top center; mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 35%, rgba(0,0,0,0.4) 65%, rgba(0,0,0,0) 95%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 35%, rgba(0,0,0,0.4) 65%, rgba(0,0,0,0) 95%);"
+    class="hero-sky-bg absolute inset-0 z-0 pointer-events-none opacity-95 select-none will-change-transform"
+    style="background-image: url('/blue_sky_bg_1786188871421.webp'); background-size: cover; background-position: top center; mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 38%, rgba(0,0,0,0.45) 68%, rgba(0,0,0,0) 96%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 38%, rgba(0,0,0,0.45) 68%, rgba(0,0,0,0) 96%);"
   ></div>
+
+  <!-- Atmospheric Sunlight Bloom -->
+  <div data-depth="bg" class="hero-sun-bloom absolute inset-0 z-0 pointer-events-none"></div>
+
+  <!-- 3D Volumetric Parallax Clouds (defringed WebP layers, GPU-composited) -->
+  <div data-depth="bg" class="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
+    <!-- Far Left Cloud Cluster -->
+    <div use:mouseParallax={{ strengthX: 10, strengthY: 6 }} class="absolute -top-[4%] -left-[12%] md:-left-[7%] w-[300px] sm:w-[390px] md:w-[470px]">
+      <img
+        src="/clouds/cloud_volumetric_1.webp"
+        alt=""
+        width="780"
+        height="780"
+        decoding="async"
+        class="cloud-layer cloud-puff-1 w-full h-auto opacity-80"
+      />
+    </div>
+
+    <!-- Far Right Sunlit Cloud Cluster -->
+    <div use:mouseParallax={{ strengthX: -12, strengthY: 7 }} class="absolute top-[7%] -right-[14%] md:-right-[7%] w-[340px] sm:w-[450px] md:w-[560px]">
+      <img
+        src="/clouds/cloud_volumetric_2.webp"
+        alt=""
+        width="860"
+        height="480"
+        decoding="async"
+        class="cloud-layer cloud-puff-2 w-full h-auto opacity-85"
+      />
+    </div>
+
+    <!-- Mid Horizon Cloud Accent -->
+    <div use:mouseParallax={{ strengthX: 16, strengthY: 4 }} class="hidden sm:block absolute top-[28%] left-[18%] md:left-[22%] w-[300px] md:w-[380px]">
+      <img
+        src="/clouds/cloud_volumetric_3.webp"
+        alt=""
+        width="720"
+        height="537"
+        decoding="async"
+        class="cloud-layer cloud-puff-3 w-full h-auto opacity-45"
+      />
+    </div>
+  </div>
+
+  <!-- Subtle Tactile Grain -->
+  <div class="hero-grain-overlay absolute inset-0 z-0 pointer-events-none opacity-60"></div>
 
   <!-- Ambient Glow Orbs -->
   <div data-depth="bg" class="hero-glow-orb absolute top-1/3 left-1/4 w-72 h-72 glow-orb-primary rounded-full -translate-y-1/2 -z-10 pointer-events-none"></div>
@@ -186,19 +206,25 @@
     <!-- Layer 2: Content (Headline, Subtitle, CTAs) (data-depth="content") -->
     <div data-depth="content" class="w-full flex flex-col items-center text-center">
       <!-- Top Pill Badge -->
-      <div class="hero-badge-tag inline-flex items-center gap-2 bg-white border border-border-hairline rounded-full px-3.5 py-1 mb-2.5 md:mb-3 shadow-sm">
-        <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">hub</span>
-        <span class="font-label-sm text-label-sm uppercase tracking-widest text-text-muted">Software House &amp; Sistem Bisnis Teruji</span>
+      <div class="hero-badge-tag inline-flex items-center gap-2.5 bg-white/95 border border-border-hairline rounded-full px-4 py-1.5 mb-2.5 md:mb-3 shadow-sm">
+        <span class="hero-eyebrow-rule block w-4 h-[2px] rounded-full bg-primary" aria-hidden="true"></span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted font-semibold">Software House · Pekalongan</span>
       </div>
 
-      <!-- Headline: Instant zero-delay semantic render for optimal LCP -->
-      <h1 class="font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl text-on-surface max-w-3xl mb-2 md:mb-2.5 tracking-tight">
-        Digitalisasi Usaha, <span class="italic font-light text-primary hero-accent-text inline-block">Gak Perlu</span> Mahal dan Ribet
+      <!-- Headline: full masked kinetic word entrance on mount -->
+      <h1 class="font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl text-on-surface max-w-3xl mb-2.5 md:mb-3 tracking-tight">
+        <span class="inline-block overflow-hidden align-top"><span class="hero-word inline-block">Digitalisasi</span></span>
+        <span class="inline-block overflow-hidden align-top"><span class="hero-word inline-block">Usaha,</span></span>
+        <span class="inline-block overflow-hidden align-top"><span class="hero-word inline-block italic font-light text-primary hero-accent-text">Gak</span></span>
+        <span class="inline-block overflow-hidden align-top"><span class="hero-word inline-block italic font-light text-primary hero-accent-text">Perlu</span></span>
+        <span class="inline-block overflow-hidden align-top"><span class="hero-word inline-block">Mahal</span></span>
+        <span class="inline-block overflow-hidden align-top"><span class="hero-word inline-block">dan</span></span>
+        <span class="inline-block overflow-hidden align-top"><span class="hero-word inline-block">Ribet</span></span>
       </h1>
 
       <!-- Subtitle -->
-      <p class="font-body-lg text-body-lg text-text-muted max-w-2xl mb-3.5 md:mb-4 leading-relaxed">
-        Dari sistem kasir, rekam medis klinik, kontrol stok gudang, hingga sistem kustom sesuai alur kerja. Svralabs membangun sistem operasional yang langsung jalan — praktis, teruji, dan tersedia opsi sekali bayar milik selamanya.
+      <p class="hero-subtitle font-body-lg text-body-lg text-text-muted max-w-2xl mb-4 md:mb-5 leading-relaxed">
+        Kami membangun sistem kasir, rekam medis klinik, kontrol stok gudang, dan aplikasi kustom sesuai alur kerja timmu. Bisa langsung pakai, atau pesan sekali bayar tanpa biaya bulanan.
       </p>
 
       <!-- CTAs with Magnetic Hover -->
@@ -238,7 +264,7 @@
       <!-- Main Dashboard Card with 3D Tilt & Specular Glare -->
       <div
         use:tilt3D={{ maxTilt: 5, perspective: 1200, scale: 1.01, glare: true, triggerPadding: 120 }}
-        class="bg-white/90 backdrop-blur-[24px] rounded-[20px] md:rounded-[24px] border border-white/70 shadow-[0_25px_80px_-15px_rgba(17,24,39,0.12)] p-3 md:p-4 relative overflow-hidden preserve-3d"
+        class="bg-white/92 backdrop-blur-[28px] rounded-[20px] md:rounded-[26px] border border-white/90 ring-1 ring-slate-900/[0.06] shadow-[0_32px_85px_-20px_rgba(15,23,42,0.16),0_10px_28px_-12px_rgba(0,105,72,0.10),inset_0_1px_0_rgba(255,255,255,0.95)] p-3 md:p-4 relative overflow-hidden preserve-3d"
       >
         <!-- Card Top Bar -->
         <div class="flex justify-between items-center mb-2 pb-2 border-b border-border-hairline/60">
@@ -248,12 +274,12 @@
             </div>
             <div class="text-left">
               <p class="font-label-bold text-xs md:text-sm text-on-surface">Svralabs Core Engine</p>
-              <p class="font-label-sm text-[10px] md:text-xs text-text-muted">Kasir · Rekam Medis Klinik · Stok · Sistem Kustom</p>
+              <p class="font-label-sm text-[11px] text-text-muted">Ilustrasi Dashboard · Kasir, Stok &amp; Operasional</p>
             </div>
           </div>
-          <div class="flex gap-1.5 text-text-muted">
-            <span class="material-symbols-outlined p-1.5 hover:bg-surface-container rounded-full cursor-pointer transition-colors text-[18px]">notifications</span>
-            <span class="material-symbols-outlined p-1.5 hover:bg-surface-container rounded-full cursor-pointer transition-colors text-[18px]">settings</span>
+          <div class="flex gap-1.5 text-text-muted" aria-hidden="true">
+            <span class="material-symbols-outlined p-1.5 text-[18px]">notifications</span>
+            <span class="material-symbols-outlined p-1.5 text-[18px]">settings</span>
           </div>
         </div>
 

@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { tilt3D, idleFloat, sectionLayeredParallax, isReducedMotion } from '$lib/actions/gsapParallax';
+  import { tilt3D, sectionLayeredParallax, isReducedMotion } from '$lib/actions/gsapParallax';
   import { glareCard } from '$lib/actions/motion';
 
   if (typeof window !== 'undefined') {
@@ -93,12 +93,12 @@
         0.88
       );
 
-      // 8. Floating Card spring pop entrance (at bottom-left with delay)
+      // 8. Efficiency Strip spring entrance right below tablet chassis (zero overlap!)
       tl.fromTo(
         '.mission-floating-card-wrap',
-        { opacity: 0, x: -65, y: 40, scale: 0.7, rotate: -10 },
-        { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, duration: 0.95, ease: 'back.out(1.6)' },
-        1.15
+        { opacity: 0, y: 26, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.75, ease: 'back.out(1.4)' },
+        1.05
       );
 
       // 9. Floating card counter 0 -> 94 synchronized with card entrance
@@ -158,9 +158,8 @@
       <div class="mission-text-wrapper w-full">
         <div class="text-left mb-8">
           
-          <!-- Kicker badge with interactive hover shine & spin -->
-          <div class="mission-kicker inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container border border-outline-variant/30 mb-5 shadow-xs group/badge hover:border-primary/50 hover:bg-primary/5 hover:scale-105 hover:shadow-sm transition-all duration-300 cursor-default">
-            <span class="material-symbols-outlined text-[16px] text-primary group-hover/badge:rotate-72 group-hover/badge:scale-125 transition-all duration-500" style="font-variation-settings: 'FILL' 1;">star</span>
+          <!-- Kicker badge -->
+          <div class="mission-kicker inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container border border-outline-variant/30 mb-5 shadow-xs select-none">
             <span class="font-label-bold text-label-bold text-on-surface uppercase tracking-wider text-xs">TENTANG KAMI</span>
           </div>
 
@@ -179,7 +178,7 @@
             <em class="mission-accent-text italic text-primary font-normal relative inline-block transition-all duration-300 hover:text-primary-hover hover:scale-[1.03] cursor-pointer group/em">
               <span class="inline-block overflow-hidden"><span class="mission-word inline-block">kembangkan</span></span>
               <span class="inline-block overflow-hidden"><span class="mission-word inline-block">bisnismu</span></span>.
-              <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-primary to-emerald-400 group-hover/em:w-full transition-all duration-300 rounded-full"></span>
+              <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-primary to-emerald-400 group-hover/em:w-full transition-all duration-300"></span>
             </em>
           </h2>
         </div>
@@ -245,14 +244,14 @@
                 <div>
                   <div class="font-bold text-xs text-on-surface leading-tight flex items-center gap-1.5">
                     Svra Laundry Pro
-                    <span class="text-[9px] px-1.5 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full font-mono font-semibold hover:bg-emerald-100 hover:scale-105 transition-all cursor-default">v2.4</span>
+                    <span class="text-[10px] px-1.5 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full font-mono font-semibold">v2.4</span>
                   </div>
-                  <div class="text-[10px] text-slate-500">Cabang Wonopringgo • Kasir 01</div>
+                  <div class="text-[10px] text-slate-500">Ilustrasi Tampilan • Kasir 01</div>
                 </div>
               </div>
               <div class="flex items-center gap-2 text-[11px]">
                 <span class="inline-flex items-center gap-1 text-emerald-700 font-mono text-[10px] bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 hover:bg-emerald-100 hover:scale-105 hover:shadow-2xs transition-all cursor-pointer">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                   Sinkron Cloud
                 </span>
                 <span class="text-slate-500 font-mono text-[11px]">14:28</span>
@@ -264,21 +263,21 @@
               <div class="mission-kpi-card bg-white rounded-xl p-2.5 border border-slate-200/80 shadow-2xs hover:-translate-y-1 hover:shadow-md hover:border-emerald-300 active:scale-98 transition-all duration-200 cursor-pointer group/kpi">
                 <div class="text-[10px] text-slate-500 font-medium mb-0.5">Omset Hari Ini</div>
                 <div class="font-bold text-xs sm:text-sm text-slate-900 font-mono group-hover/kpi:text-emerald-700 transition-colors">Rp 2.840.000</div>
-                <div class="text-[9px] text-emerald-600 font-medium flex items-center gap-0.5 mt-0.5 group-hover/kpi:translate-x-0.5 transition-transform">
+                <div class="text-[10px] text-emerald-600 font-medium flex items-center gap-0.5 mt-0.5">
                   <span class="material-symbols-outlined text-[10px]">trending_up</span> +14.8%
                 </div>
               </div>
               <div class="mission-kpi-card bg-white rounded-xl p-2.5 border border-slate-200/80 shadow-2xs hover:-translate-y-1 hover:shadow-md hover:border-sky-300 active:scale-98 transition-all duration-200 cursor-pointer group/kpi">
                 <div class="text-[10px] text-slate-500 font-medium mb-0.5">Total Muatan</div>
                 <div class="font-bold text-xs sm:text-sm text-slate-900 font-mono group-hover/kpi:text-sky-700 transition-colors">138.5 Kg</div>
-                <div class="text-[9px] text-sky-600 font-medium flex items-center gap-0.5 mt-0.5 group-hover/kpi:translate-x-0.5 transition-transform">
+                <div class="text-[10px] text-sky-600 font-medium flex items-center gap-0.5 mt-0.5">
                   <span class="material-symbols-outlined text-[10px]">inventory_2</span> 24 Nota Aktif
                 </div>
               </div>
               <div class="mission-kpi-card bg-white rounded-xl p-2.5 border border-slate-200/80 shadow-2xs hover:-translate-y-1 hover:shadow-md hover:border-amber-300 active:scale-98 transition-all duration-200 cursor-pointer group/kpi">
                 <div class="text-[10px] text-slate-500 font-medium mb-0.5">Mesin Cuci</div>
                 <div class="font-bold text-xs sm:text-sm text-slate-900 font-mono group-hover/kpi:text-amber-700 transition-colors">6 / 8 Aktif</div>
-                <div class="text-[9px] text-amber-600 font-medium flex items-center gap-0.5 mt-0.5 group-hover/kpi:translate-x-0.5 transition-transform">
+                <div class="text-[10px] text-amber-600 font-medium flex items-center gap-0.5 mt-0.5">
                   <span class="material-symbols-outlined text-[10px]">timelapse</span> 2 Siap Angkat
                 </div>
               </div>
@@ -314,7 +313,7 @@
                       </div>
                     </div>
                     <div class="text-right shrink-0 flex flex-col items-end">
-                      <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-[9px] font-medium inline-flex items-center gap-1 group-hover/row:bg-emerald-100 transition-colors">
+                      <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-[10px] font-medium inline-flex items-center gap-1">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Siap Diambil
                       </span>
                       <span class="text-[10px] text-slate-600 font-mono font-semibold mt-0.5 group-hover/row:text-emerald-700 transition-colors">Rp 42.000</span>
@@ -336,8 +335,8 @@
                       </div>
                     </div>
                     <div class="text-right shrink-0 flex flex-col items-end">
-                      <span class="px-2 py-0.5 bg-sky-50 text-sky-700 border border-sky-200 rounded-full text-[9px] font-medium inline-flex items-center gap-1 group-hover/row:bg-sky-100 transition-colors">
-                        <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span> Setrika (Meja 2)
+                      <span class="px-2 py-0.5 bg-sky-50 text-sky-700 border border-sky-200 rounded-full text-[10px] font-medium inline-flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span> Setrika (Meja 2)
                       </span>
                       <span class="text-[10px] text-slate-600 font-mono font-semibold mt-0.5 group-hover/row:text-sky-700 transition-colors">Rp 48.000</span>
                     </div>
@@ -358,7 +357,7 @@
                       </div>
                     </div>
                     <div class="text-right shrink-0 flex flex-col items-end">
-                      <span class="px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-[9px] font-medium inline-flex items-center gap-1 group-hover/row:bg-amber-100 transition-colors">
+                      <span class="px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-[10px] font-medium inline-flex items-center gap-1">
                         <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Cuci (Mesin 03)
                       </span>
                       <span class="text-[10px] text-slate-600 font-mono font-semibold mt-0.5 group-hover/row:text-amber-700 transition-colors">Rp 75.000</span>
@@ -380,7 +379,7 @@
                       </div>
                     </div>
                     <div class="text-right shrink-0 flex flex-col items-end">
-                      <span class="px-2 py-0.5 bg-slate-100 text-slate-600 border border-slate-200 rounded-full text-[9px] font-medium group-hover/row:bg-slate-200 transition-colors">
+                      <span class="px-2 py-0.5 bg-slate-100 text-slate-600 border border-slate-200 rounded-full text-[10px] font-medium">
                         Antrian Timbang
                       </span>
                       <span class="text-[10px] text-slate-600 font-mono font-semibold mt-0.5 group-hover/row:text-slate-900 transition-colors">Rp 110.000</span>
@@ -389,62 +388,63 @@
                 </div>
               </div>
 
-              <!-- Bottom Quick Actions Bar with tactile hover and active press states -->
-              <div class="pt-3 mt-2 border-t border-slate-200/80 flex items-center gap-2">
-                <button class="flex-1 py-2 px-3 bg-primary hover:bg-primary-hover hover:scale-[1.02] active:scale-95 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30 cursor-pointer">
+              <!-- Bottom Quick Actions Bar (ilustrasi UI) -->
+              <div class="pt-3 mt-2 border-t border-slate-200/80 flex items-center gap-2" aria-hidden="true">
+                <div class="flex-1 py-2 px-3 bg-primary text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow-md shadow-primary/20">
                   <span class="material-symbols-outlined text-[15px]">add_circle</span>
                   + Nota Baru (F2)
-                </button>
-                <button class="py-2 px-3 bg-white hover:bg-slate-50 hover:border-slate-300 hover:scale-[1.02] active:scale-95 text-slate-700 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 transition-all border border-slate-200 shadow-2xs cursor-pointer">
+                </div>
+                <div class="py-2 px-3 bg-white text-slate-700 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 border border-slate-200 shadow-2xs">
                   <span class="material-symbols-outlined text-[15px]">qr_code_scanner</span>
                   Scan QR
-                </button>
-                <button class="py-2 px-2.5 bg-white hover:bg-slate-50 hover:border-slate-300 hover:scale-[1.08] active:scale-95 text-slate-700 rounded-xl text-xs font-medium flex items-center justify-center transition-all border border-slate-200 shadow-2xs cursor-pointer" title="Cetak Label">
+                </div>
+                <div class="py-2 px-2.5 bg-white text-slate-700 rounded-xl text-xs font-medium flex items-center justify-center border border-slate-200 shadow-2xs">
                   <span class="material-symbols-outlined text-[15px]">print</span>
-                </button>
+                </div>
               </div>
 
             </div>
           </div>
         </div>
 
-        <!-- Floating Glass Widget: Operational Efficiency Stats — Positioned at BOTTOM-LEFT of tablet chassis with Hero-style spring pop entrance & increased delay -->
-        <div class="mission-floating-card-wrap absolute -left-5 sm:-left-8 lg:-left-12 -bottom-5 sm:-bottom-7 z-30 pointer-events-auto">
+        <!-- Efficiency Stats Strip — docked cleanly below the tablet chassis so #LD-2844 & "+ Nota Baru (F2)" stay 100% visible -->
+        <div class="mission-floating-card-wrap mt-4 w-full relative z-20">
           <div
-            use:idleFloat={{ y: 8, duration: 4.2 }}
             use:glareCard
-            class="group bg-white/95 backdrop-blur-xl rounded-2xl p-4 sm:p-5 w-56 sm:w-60 shadow-[0_20px_45px_-10px_rgba(0,0,0,0.14),0_10px_20px_-5px_rgba(0,105,72,0.1)] border border-slate-200/80 cursor-default"
+            class="group bg-white rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 w-full shadow-[0_14px_32px_-12px_rgba(0,0,0,0.12),0_6px_16px_-6px_rgba(0,105,72,0.08)] border border-slate-200/80 flex items-center justify-between gap-4 cursor-default"
           >
-            <div class="flex justify-between items-center mb-1.5">
-              <span class="font-label-bold text-label-bold text-on-surface text-xs sm:text-sm transition-colors duration-200 group-hover:text-primary">Efisiensi Operasional</span>
-              <span class="bg-surface-container/80 px-2 py-0.5 rounded-md text-[10px] text-text-muted font-medium flex items-center transition-all duration-200 group-hover:bg-primary/10 group-hover:text-primary hover:scale-105 cursor-pointer">
-                Bulan Ini
-              </span>
+            <div class="shrink-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-label-bold text-label-bold text-on-surface text-xs sm:text-sm transition-colors duration-200 group-hover:text-primary">Efisiensi Operasional</span>
+                <span class="bg-surface-container/80 px-2 py-0.5 rounded-md text-[10px] text-text-muted font-medium flex items-center whitespace-nowrap shrink-0 transition-all duration-200 group-hover:bg-primary/10 group-hover:text-primary">
+                  Bulan Ini
+                </span>
+              </div>
+
+              <div class="text-2xl sm:text-[26px] font-bold text-primary leading-none tabular-nums">
+                <span class="mission-counter">94</span>.2%
+              </div>
             </div>
 
-            <div class="text-2xl sm:text-3xl font-bold text-primary mb-2.5 transition-all duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_0_12px_rgba(0,105,72,0.4)] hover:drop-shadow-[0_0_16px_rgba(0,105,72,0.6)] origin-left cursor-pointer">
-              <span class="mission-counter">94</span>.2%
-            </div>
-
-            <!-- Micro bar chart — dynamic vertical growth on reveal + interactive live tooltips & bar lift on hover -->
-            <div class="flex items-end gap-1.5 h-8 pt-1">
-              <div class="mission-bar origin-bottom flex-1 bg-primary/25 rounded-t-sm h-1/3 transition-all duration-200 hover:bg-primary hover:h-1/2 hover:scale-y-110 hover:shadow-[0_0_8px_rgba(0,105,72,0.35)] cursor-pointer group/bar relative" title="Senin">
-                <span class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[9px] font-mono px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap shadow-md z-10">42%</span>
+            <!-- Micro bar chart — dynamic vertical growth on reveal + interactive live tooltips on hover -->
+            <div class="flex items-end gap-1.5 h-10 flex-1 max-w-[190px] pt-1">
+              <div class="mission-bar origin-bottom flex-1 bg-primary/25 rounded-t-sm h-1/3 transition-all duration-200 hover:bg-primary hover:h-1/2 hover:scale-y-110 cursor-pointer group/bar relative" title="Senin">
+                <span class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-mono px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap shadow-md z-10">42%</span>
               </div>
-              <div class="mission-bar origin-bottom flex-1 bg-primary/40 rounded-t-sm h-1/2 transition-all duration-200 hover:bg-primary hover:h-2/3 hover:scale-y-110 hover:shadow-[0_0_8px_rgba(0,105,72,0.35)] cursor-pointer group/bar relative" style="transition-delay:30ms" title="Selasa">
-                <span class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[9px] font-mono px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap shadow-md z-10">65%</span>
+              <div class="mission-bar origin-bottom flex-1 bg-primary/40 rounded-t-sm h-1/2 transition-all duration-200 hover:bg-primary hover:h-2/3 hover:scale-y-110 cursor-pointer group/bar relative" style="transition-delay:30ms" title="Selasa">
+                <span class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-mono px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap shadow-md z-10">65%</span>
               </div>
-              <div class="mission-bar origin-bottom flex-1 bg-primary/60 rounded-t-sm h-2/3 transition-all duration-200 hover:bg-primary hover:h-3/4 hover:scale-y-110 hover:shadow-[0_0_8px_rgba(0,105,72,0.35)] cursor-pointer group/bar relative" style="transition-delay:60ms" title="Rabu">
-                <span class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[9px] font-mono px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap shadow-md z-10">78%</span>
+              <div class="mission-bar origin-bottom flex-1 bg-primary/60 rounded-t-sm h-2/3 transition-all duration-200 hover:bg-primary hover:h-3/4 hover:scale-y-110 cursor-pointer group/bar relative" style="transition-delay:60ms" title="Rabu">
+                <span class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-mono px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap shadow-md z-10">78%</span>
               </div>
-              <div class="mission-bar origin-bottom flex-1 bg-primary/80 rounded-t-sm h-4/5 transition-all duration-200 hover:bg-primary hover:h-full hover:scale-y-110 hover:shadow-[0_0_10px_rgba(0,105,72,0.45)] cursor-pointer group/bar relative" style="transition-delay:90ms" title="Kamis">
-                <span class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[9px] font-mono px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap shadow-md z-10">88%</span>
+              <div class="mission-bar origin-bottom flex-1 bg-primary/80 rounded-t-sm h-4/5 transition-all duration-200 hover:bg-primary hover:h-full hover:scale-y-110 cursor-pointer group/bar relative" style="transition-delay:90ms" title="Kamis">
+                <span class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-mono px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap shadow-md z-10">88%</span>
               </div>
-              <div class="mission-bar origin-bottom flex-1 bg-primary rounded-t-sm h-full transition-all duration-200 hover:scale-y-110 hover:shadow-[0_0_12px_rgba(0,105,72,0.55)] cursor-pointer group/bar relative" style="transition-delay:120ms" title="Jumat">
-                <span class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[9px] font-mono px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap shadow-md z-10">96%</span>
+              <div class="mission-bar origin-bottom flex-1 bg-primary rounded-t-sm h-full transition-all duration-200 hover:scale-y-110 cursor-pointer group/bar relative" style="transition-delay:120ms" title="Jumat">
+                <span class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-mono px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap shadow-md z-10">96%</span>
               </div>
-              <div class="mission-bar origin-bottom flex-1 bg-primary/50 rounded-t-sm h-3/5 transition-all duration-200 hover:bg-primary hover:h-4/5 hover:scale-y-110 hover:shadow-[0_0_8px_rgba(0,105,72,0.35)] cursor-pointer group/bar relative" style="transition-delay:90ms" title="Sabtu">
-                <span class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[9px] font-mono px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap shadow-md z-10">72%</span>
+              <div class="mission-bar origin-bottom flex-1 bg-primary/50 rounded-t-sm h-3/5 transition-all duration-200 hover:bg-primary hover:h-4/5 hover:scale-y-110 cursor-pointer group/bar relative" style="transition-delay:90ms" title="Sabtu">
+                <span class="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-mono px-1.5 py-0.5 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity duration-150 pointer-events-none whitespace-nowrap shadow-md z-10">72%</span>
               </div>
             </div>
           </div>

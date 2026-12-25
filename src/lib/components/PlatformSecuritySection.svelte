@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { tilt3D, sectionLayeredParallax, isReducedMotion } from '$lib/actions/gsapParallax';
+  import { sectionLayeredParallax, isReducedMotion } from '$lib/actions/gsapParallax';
 
   let securityRoot: HTMLElement;
   let headlineEl: HTMLElement;
@@ -130,7 +130,7 @@
   id="platform-security"
   bind:this={securityRoot}
   use:sectionLayeredParallax={{ bgSpeed: 0.45, contentSpeed: 0.16, fgSpeed: -0.28 }}
-  class="w-full relative flex flex-col justify-center items-center py-16 md:py-24 bg-surface overflow-hidden perspective-grid"
+  class="w-full relative flex flex-col justify-center items-center py-16 md:py-24 bg-surface-container-low border-y border-border-hairline overflow-hidden perspective-grid"
 >
   <!-- Background Glow Layer (data-depth="bg") -->
   <div data-depth="bg" class="absolute inset-0 z-0 pointer-events-none opacity-30">
@@ -166,7 +166,7 @@
         <span class="inline-block overflow-hidden align-top"><span class="security-word inline-block italic text-primary font-light security-accent-text">data.</span></span>
       </h2>
       <p class="security-desc font-body-lg text-body-lg text-text-muted max-w-2xl mx-auto leading-relaxed">
-        Pembagian hak akses staf yang aman dipadukan dengan pantauan laporan omzet seketika untuk keputusan bisnis yang tepat.
+        Hak akses staf terpisah jelas, sementara laporan omzet bisa dipantau langsung dari satu layar.
       </p>
     </div>
 
@@ -177,8 +177,7 @@
       <div class="security-door-1 w-full h-full preserve-3d">
         <!-- Feature 1: Keamanan & Role Access -->
         <div
-          use:tilt3D={{ maxTilt: 6, perspective: 1000, glare: true }}
-          class="security-card bg-surface-faint rounded-[28px] p-6 md:p-8 border border-border-hairline hover:border-primary/30 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between shadow-sm hover:shadow-[0_20px_50px_rgba(0,105,72,0.08)] preserve-3d will-change-transform h-full"
+          class="security-card bg-surface-faint rounded-[28px] p-6 md:p-8 border border-border-hairline hover:border-primary/30 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-[0_20px_50px_rgba(0,105,72,0.08)] will-change-transform h-full"
         >
           <div class="mb-6">
             <span class="inline-block px-3.5 py-1 bg-primary-fixed text-on-primary-fixed rounded-full font-label-sm text-label-sm uppercase tracking-wider mb-4">
@@ -247,8 +246,7 @@
       <div class="security-door-2 w-full h-full preserve-3d">
         <!-- Feature 2: Analitik Stok & Revenue Chart -->
         <div
-          use:tilt3D={{ maxTilt: 6, perspective: 1000, glare: true }}
-          class="security-card bg-surface-faint rounded-[28px] p-6 md:p-8 border border-border-hairline hover:border-primary/30 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between shadow-sm hover:shadow-[0_20px_50px_rgba(0,105,72,0.08)] preserve-3d will-change-transform h-full"
+          class="security-card bg-surface-faint rounded-[28px] p-6 md:p-8 border border-border-hairline hover:border-primary/30 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-[0_20px_50px_rgba(0,105,72,0.08)] will-change-transform h-full"
         >
         <div class="mb-6">
           <span class="inline-block px-3.5 py-1 bg-primary-fixed text-on-primary-fixed rounded-full font-label-sm text-label-sm uppercase tracking-wider mb-4">
@@ -258,7 +256,7 @@
             Analitik Stok &amp; Penjualan
           </h3>
           <p class="font-body-md text-body-md text-text-muted leading-relaxed">
-            Pantau pergerakan produk terlaris dan grafik pendapatan bulanan secara akurat untuk pengambilan keputusan bisnis yang cerdas.
+            Pantau produk terlaris dan grafik pendapatan bulanan supaya stok dan promo lebih tepat sasaran.
           </p>
         </div>
 
@@ -269,7 +267,7 @@
             <!-- Top Stats -->
             <div class="flex items-center justify-between mb-6 pb-3 border-b border-border-hairline">
               <div>
-                <div class="text-xs text-text-muted mb-0.5">Total Pendapatan</div>
+                <div class="text-xs text-text-muted mb-0.5">Ilustrasi Pendapatan</div>
                 <div class="security-revenue-num text-2xl font-bold text-on-surface tabular-nums">Rp 45.2 Jt</div>
               </div>
               <div class="bg-success/10 text-success text-xs font-bold px-2.5 py-1 rounded-full flex items-center border border-success/20">

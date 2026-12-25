@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { tilt3D, magneticButton, isReducedMotion } from '$lib/actions/gsapParallax';
+  import { magneticButton, isReducedMotion } from '$lib/actions/gsapParallax';
   import { bokehReveal } from '$lib/actions/motion';
 
   let sectionRoot: HTMLElement;
@@ -247,8 +247,8 @@
             <!-- Compact Proof Badge -->
             <div class="bg-primary/5 border border-primary/15 rounded-xl px-2.5 py-1 mb-2.5 flex items-center gap-2">
               <span class="material-symbols-outlined text-primary text-[15px] shrink-0" style="font-variation-settings: 'FILL' 1;">verified</span>
-              <p class="font-body-md text-[10px] sm:text-[11px] text-on-surface">
-                Aktif di Toko Konveksi Wonopringgo &amp; Kedai Kopi Seruni
+              <p class="font-body-md text-[11px] text-on-surface">
+                Aktif di Toko Konveksi Wonopringgo · Live demo: Kopi Seruni
               </p>
             </div>
           </div>
@@ -267,11 +267,11 @@
         </div>
 
         <!-- Right Mockup -->
-        <div class="relative md:w-[48%] min-h-[200px] md:min-h-full order-1 md:order-2 p-3.5 sm:p-4 md:p-5 flex flex-col justify-center bg-gradient-to-br from-slate-50 to-surface-container-low border-b md:border-b-0 md:border-l border-border-hairline">
+        <div class="relative md:w-[48%] min-h-[200px] md:min-h-full order-1 md:order-2 p-3.5 sm:p-4 md:p-5 flex flex-col justify-center gap-3 bg-gradient-to-br from-slate-50 to-surface-container-low border-b md:border-b-0 md:border-l border-border-hairline">
           <div class="bg-white rounded-2xl p-3 sm:p-3.5 border border-border-hairline shadow-md flex flex-col gap-2.5 relative">
             <div class="flex items-center justify-between border-b border-border-hairline/70 pb-2">
               <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-success animate-pulse"></span>
+                <span class="w-2 h-2 rounded-full bg-success"></span>
                 <span class="font-label-bold text-xs text-on-surface">Kasir 01 — Toko Wonopringgo</span>
               </div>
               <span class="text-[10px] font-mono text-text-muted bg-surface-container px-2 py-0.5 rounded">TX-8492</span>
@@ -306,23 +306,25 @@
                 <span class="text-primary font-bold">Rp 535.000</span>
               </div>
             </div>
+          </div>
 
-            <!-- Floating Real Project Badge -->
-            <div class="absolute -bottom-3 -left-2 bg-white/95 backdrop-blur-md rounded-xl p-1.5 pr-2.5 flex items-center gap-2 shadow-lg border border-border-hairline z-20">
-              <img
-                src="/toko konveksi wonopringgo/Tangkapan Layar 2026-08-09 pukul 00.24.23.webp"
-                alt="Foto Toko Konveksi Wonopringgo"
-                class="w-8 h-8 rounded-lg object-cover border border-border-hairline shrink-0"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="text-left">
-                <div class="flex items-center gap-1">
-                  <span class="material-symbols-outlined text-success text-[12px]" style="font-variation-settings: 'FILL' 1;">verified</span>
-                  <span class="font-label-bold text-[10px] text-on-surface">Toko Konveksi Wonopringgo</span>
-                </div>
-                <p class="text-[9px] text-text-muted">Foto sistem aktif di toko</p>
+          <!-- Real Project Reference Badge (below mockup, zero overlap) -->
+          <div class="self-start bg-white/95 backdrop-blur-md rounded-xl p-1.5 pr-3 flex items-center gap-2 shadow-sm border border-border-hairline">
+            <img
+              src="/toko konveksi wonopringgo/Tangkapan Layar 2026-08-09 pukul 00.24.23.webp"
+              alt="Foto Toko Konveksi Wonopringgo"
+              width="2880"
+              height="1800"
+              class="w-8 h-8 rounded-lg object-cover border border-border-hairline shrink-0"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="text-left">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-success text-[12px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                <span class="font-label-bold text-[10px] text-on-surface">Toko Konveksi Wonopringgo</span>
               </div>
+              <p class="text-[10px] text-text-muted">Foto sistem aktif di toko</p>
             </div>
           </div>
         </div>
@@ -344,7 +346,7 @@
                 <span class="text-[10px] text-text-muted">Senin, 17 Agustus 2026</span>
               </div>
               <div class="flex items-center gap-1 bg-primary/10 text-primary px-2 py-0.5 rounded-full text-[10px] font-label-bold">
-                <span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
                 <span>Slot: 4 Sisa</span>
               </div>
             </div>
@@ -356,7 +358,7 @@
                   <span class="font-mono text-emerald-800 font-semibold text-[10px] bg-white px-1.5 py-0.5 rounded">09:00</span>
                   <span class="font-label-bold text-on-surface">Konsultasi Umum (Ny. Dewi)</span>
                 </div>
-                <span class="text-[9px] bg-emerald-600 text-white font-label-bold px-1.5 py-0.5 rounded-full">Selesai</span>
+                <span class="text-[10px] bg-emerald-600 text-white font-label-bold px-1.5 py-0.5 rounded-full">Selesai</span>
               </div>
 
               <div class="flex items-center justify-between p-1.5 rounded-lg bg-primary/10 border border-primary/25 text-[11px]">
@@ -364,7 +366,7 @@
                   <span class="font-mono text-primary font-semibold text-[10px] bg-white px-1.5 py-0.5 rounded">10:30</span>
                   <span class="font-label-bold text-on-surface">Perawatan Gigi (Tn. Andi)</span>
                 </div>
-                <span class="text-[9px] bg-primary text-white font-label-bold px-1.5 py-0.5 rounded-full">Aktif</span>
+                <span class="text-[10px] bg-primary text-white font-label-bold px-1.5 py-0.5 rounded-full">Aktif</span>
               </div>
             </div>
 
@@ -377,7 +379,7 @@
               <span class="text-success font-semibold">Aktif (H-1)</span>
             </div>
 
-            <div class="absolute -top-2.5 -right-2 bg-primary text-on-primary text-[9px] font-label-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md">
+            <div class="absolute -top-2.5 -right-2 bg-primary text-on-primary text-[10px] font-label-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md">
               Siap Kustomisasi
             </div>
           </div>
@@ -420,23 +422,35 @@
             <!-- Compact Info Badge -->
             <div class="bg-surface-container/60 border border-border-hairline rounded-xl px-2.5 py-1 mb-2.5 flex items-center gap-2">
               <span class="material-symbols-outlined text-text-muted text-[15px] shrink-0">info</span>
-              <p class="font-body-md text-[10px] sm:text-[11px] text-text-muted">
-                Dapat disesuaikan mengikuti alur reservasi klinik atau bisnismu
+              <p class="font-body-md text-[11px] text-text-muted">
+                Ilustrasi alur reservasi · Live demo booking tersedia di Vortex Padel Club
               </p>
             </div>
           </div>
 
           <!-- CTA -->
-          <a
-            use:magneticButton={{ strength: 10 }}
-            href="https://wa.me/6285158418944?text=Halo%20Svralabs,%20saya%20butuh%20sistem%20booking%20dan%20jadwal%20untuk%20bisnis%20saya."
-            target="_blank"
-            rel="noopener noreferrer"
+          <div class="flex flex-wrap items-center gap-2">
+            <a
+              use:magneticButton={{ strength: 10 }}
+              href="https://demo.svralabs.com/landing/vortex-padel"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-on-surface text-surface hover:bg-primary transition-colors duration-300 font-label-bold px-4 py-2 sm:px-5 sm:py-2.5 rounded-full inline-flex items-center gap-2 w-fit text-xs shadow-md hover:shadow-primary/25"
+            >
+              <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+              Coba Demo Booking
+            </a>
+            <a
+              use:magneticButton={{ strength: 10 }}
+              href="https://wa.me/6285158418944?text=Halo%20Svralabs,%20saya%20butuh%20sistem%20booking%20dan%20jadwal%20untuk%20bisnis%20saya."
+              target="_blank"
+              rel="noopener noreferrer"
             class="bg-white border border-border-hairline text-on-surface hover:bg-surface-container transition-colors duration-300 font-label-bold px-4 py-2 sm:px-5 sm:py-2.5 rounded-full inline-flex items-center gap-2 w-fit text-xs shadow-xs"
-          >
-            <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">chat</span>
-            Diskusikan Kebutuhanmu
-          </a>
+            >
+              <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">chat</span>
+              Diskusikan
+            </a>
+          </div>
         </div>
       </div>
 
@@ -481,8 +495,8 @@
             <!-- Compact Proof Badge -->
             <div class="bg-primary/5 border border-primary/15 rounded-xl px-2.5 py-1 mb-2.5 flex items-center gap-2">
               <span class="material-symbols-outlined text-primary text-[15px] shrink-0" style="font-variation-settings: 'FILL' 1;">verified</span>
-              <p class="font-body-md text-[10px] sm:text-[11px] text-on-surface">
-                Aktif di Puskesmas Wonokerto, Warmindo Garwo, &amp; SVRA Laundry
+              <p class="font-body-md text-[11px] text-on-surface">
+                Aktif di Puskesmas Wonokerto · Live demo: Warmindo Garwo &amp; SVRA Laundry
               </p>
             </div>
           </div>
@@ -513,18 +527,18 @@
         </div>
 
         <!-- Right Mockup -->
-        <div class="card3-mockup-group relative md:w-[48%] min-h-[200px] md:min-h-full order-1 md:order-2 p-3.5 sm:p-4 md:p-5 flex flex-col justify-center bg-gradient-to-br from-slate-50 to-surface-container-low border-b md:border-b-0 md:border-l border-border-hairline will-change-transform">
+        <div class="card3-mockup-group relative md:w-[48%] min-h-[200px] md:min-h-full order-1 md:order-2 p-3.5 sm:p-4 md:p-5 flex flex-col justify-center gap-3 bg-gradient-to-br from-slate-50 to-surface-container-low border-b md:border-b-0 md:border-l border-border-hairline will-change-transform">
           <div class="bg-white rounded-2xl p-3 sm:p-3.5 border border-border-hairline shadow-md flex flex-col gap-2.5 relative">
             <div class="flex items-center justify-between border-b border-border-hairline/70 pb-2">
               <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
                 <span class="font-label-bold text-xs text-on-surface">SvraFlow — Pantau Antrean &amp; Cucian</span>
               </div>
               <span class="text-[10px] font-mono text-text-muted bg-surface-container px-2 py-0.5 rounded">24 Aktif</span>
             </div>
 
             <!-- Pipeline Stepper -->
-            <div class="grid grid-cols-4 gap-1 text-center text-[9px]">
+            <div class="grid grid-cols-4 gap-1 text-center text-[10px]">
               <div class="p-1 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-label-bold">
                 <span class="block text-emerald-600">✓ Beres</span>
                 Terima
@@ -534,7 +548,7 @@
                 Cuci
               </div>
               <div class="p-1 rounded bg-primary/10 border border-primary text-primary font-label-bold">
-                <span class="block text-primary animate-pulse">● Proses</span>
+                <span class="block text-primary">● Proses</span>
                 Setrika
               </div>
               <div class="p-1 rounded bg-surface-faint border border-border-hairline text-text-muted font-medium">
@@ -544,30 +558,32 @@
             </div>
 
             <!-- Active Item -->
-            <div class="p-2 rounded-xl bg-surface-faint border border-border-hairline/80 flex items-center justify-between text-xs">
+            <div class="p-2 rounded-xl bg-surface-faint border border-border-hairline/80 flex items-center justify-between text-xs gap-2">
               <div>
                 <span class="font-mono font-semibold text-on-surface text-[11px]">#LND-9021 • Bpk. Hendra W.</span>
                 <p class="text-[10px] text-text-muted">Cuci Kering Kilat • 7.5 Kg</p>
               </div>
-              <span class="text-[9px] bg-amber-100 text-amber-800 font-label-bold px-1.5 py-0.5 rounded-full">Estimasi 45 mnt</span>
+              <span class="text-[10px] bg-amber-100 text-amber-800 font-label-bold px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">Estimasi 45 mnt</span>
             </div>
+          </div>
 
-            <!-- Floating Real Project Badge -->
-            <div class="absolute -bottom-3 -left-2 bg-white/95 backdrop-blur-md rounded-xl p-1.5 pr-2.5 flex items-center gap-2 shadow-lg border border-border-hairline z-20">
-              <img
-                src="/puskesmas wonokerto/Tangkapan Layar 2026-08-07 pukul 21.59.46.webp"
-                alt="Foto Sistem Puskesmas Wonokerto"
-                class="w-8 h-8 rounded-lg object-cover border border-border-hairline shrink-0"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="text-left">
-                <div class="flex items-center gap-1">
-                  <span class="material-symbols-outlined text-success text-[12px]" style="font-variation-settings: 'FILL' 1;">verified</span>
-                  <span class="font-label-bold text-[10px] text-on-surface">Puskesmas Wonokerto</span>
-                </div>
-                <p class="text-[9px] text-text-muted">Implementasi sistem antrean</p>
+          <!-- Real Project Reference Badge (below mockup, zero overlap) -->
+          <div class="self-start bg-white/95 backdrop-blur-md rounded-xl p-1.5 pr-3 flex items-center gap-2 shadow-sm border border-border-hairline">
+            <img
+              src="/puskesmas wonokerto/Tangkapan Layar 2026-08-07 pukul 21.59.46.webp"
+              alt="Foto Sistem Puskesmas Wonokerto"
+              width="3600"
+              height="2066"
+              class="w-8 h-8 rounded-lg object-cover border border-border-hairline shrink-0"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="text-left">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-success text-[12px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                <span class="font-label-bold text-[10px] text-on-surface">Puskesmas Wonokerto</span>
               </div>
+              <p class="text-[10px] text-text-muted">Implementasi sistem antrean</p>
             </div>
           </div>
         </div>

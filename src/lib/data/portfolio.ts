@@ -71,7 +71,7 @@ export const portfolioItems: PortfolioItem[] = [
     hasCaseStudy: true,
     caseStudyUrl: '/project/puskesmas-wonokerto',
     metrics: [
-      { label: 'Pencarian Berkas Pasien', value: '< 2 Detik' },
+      { label: 'Pencarian Berkas Pasien', value: '< 2 Menit' },
       { label: 'Penurunan Waktu Antre', value: '75%' },
       { label: 'Kehilangan Arsip', value: '0 Kasus' }
     ],
@@ -110,7 +110,7 @@ export const portfolioItems: PortfolioItem[] = [
         desc: 'Seluruh riwayat diagnosa dan terapi tersimpan aman di database digital tanpa risiko berkas fisik hilang.'
       },
       {
-        metric: '< 2 Detik',
+        metric: '< 2 Menit',
         title: 'Pencarian Data Pasien',
         desc: 'Petugas loket cukup mengetik NIK atau nama untuk memuat seluruh histori kunjungan pasien.'
       }

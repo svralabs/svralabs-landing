@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { tilt3D, sectionLayeredParallax, isReducedMotion, magneticButton } from '$lib/actions/gsapParallax';
+  import { sectionLayeredParallax, isReducedMotion, magneticButton } from '$lib/actions/gsapParallax';
 
   let caseRoot: HTMLElement;
   let headlineEl: HTMLElement;
@@ -84,6 +84,45 @@
 
     return () => ctx.revert();
   });
+
+  const liveShowcase = [
+    {
+      title: 'Nadi Ops',
+      category: 'Dashboard Multi-Outlet',
+      image: '/projects/nadi-ops/hero-screen.webp',
+      demoUrl: 'https://demo.svralabs.com/operational/nadi-ops'
+    },
+    {
+      title: 'Kirana Rental',
+      category: 'Rental Mobil · Kalkulator',
+      image: '/projects/kirana-rental/hero-screen.webp',
+      demoUrl: 'https://demo.svralabs.com/landing/kirana-rental'
+    },
+    {
+      title: 'Laras Padang',
+      category: 'F&B · Meja Putar',
+      image: '/projects/laras-padang/hero-screen.webp',
+      demoUrl: 'https://demo.svralabs.com/landing/laras-padang'
+    },
+    {
+      title: 'Serambi Properti',
+      category: 'Properti · Simulasi KPR',
+      image: '/projects/serambi-properti/hero-screen.webp',
+      demoUrl: 'https://demo.svralabs.com/landing/serambi-properti'
+    },
+    {
+      title: 'SMA Kartika',
+      category: 'Sekolah & SPMB',
+      image: '/projects/sma-kartika/hero-screen.webp',
+      demoUrl: 'https://demo.svralabs.com/landing/sma-kartika'
+    },
+    {
+      title: 'Pesiar Trip',
+      category: 'Open Trip Interaktif',
+      image: '/projects/pesiar-trip/hero-screen.webp',
+      demoUrl: 'https://demo.svralabs.com/landing/pesiar-trip'
+    }
+  ];
 </script>
 
 <section
@@ -117,15 +156,13 @@
         <span class="inline-block overflow-hidden align-top"><span class="case-word inline-block">Sistem</span></span>
         <span class="inline-block overflow-hidden align-top"><span class="case-word inline-block">yang</span></span>
         <span class="inline-block overflow-hidden align-top"><span class="case-word inline-block">sudah</span></span>
-        <span class="inline-block overflow-hidden align-top"><span class="case-word inline-block">jalan</span></span>
-        <span class="inline-block overflow-hidden align-top"><span class="case-word inline-block">—</span></span>
-        <br class="hidden md:block" />
+        <span class="inline-block overflow-hidden align-top"><span class="case-word inline-block">jalan,</span></span>
         <span class="inline-block overflow-hidden align-top"><span class="case-word inline-block italic text-primary font-light case-accent-text">bukan</span></span>
         <span class="inline-block overflow-hidden align-top"><span class="case-word inline-block italic text-primary font-light case-accent-text">sekadar</span></span>
         <span class="inline-block overflow-hidden align-top"><span class="case-word inline-block italic text-primary font-light case-accent-text">konsep.</span></span>
       </h2>
       <p class="case-desc font-body-lg text-body-lg text-text-muted mt-4 max-w-2xl mx-auto leading-relaxed">
-        Setiap sistem yang kami tampilkan sudah teruji langsung di lapangan dan memberi dampak terukur bagi bisnis klien.
+        Contoh sistem aktif di Pekalongan dan katalog live demo yang bisa langsung kamu klik.
       </p>
     </div>
 
@@ -134,8 +171,7 @@
       
       <!-- Project 1: Puskesmas Wonokerto -->
       <article
-        use:tilt3D={{ maxTilt: 3.5, perspective: 1100, glare: true }}
-        class="case-card bg-white rounded-[28px] border border-border-hairline overflow-hidden flex flex-col justify-between shadow-[0_15px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_25px_60px_rgba(0,105,72,0.12)] transition-[box-shadow,border-color] duration-300 group hover:border-primary/40 will-change-transform"
+        class="case-card bg-white rounded-[28px] border border-border-hairline overflow-hidden flex flex-col justify-between shadow-[0_15px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_25px_60px_rgba(0,105,72,0.12)] hover:-translate-y-1 transition-all duration-300 group hover:border-primary/40 will-change-transform"
       >
         <div>
           <!-- High-Fidelity Browser Window Frame Mockup -->
@@ -156,7 +192,7 @@
               </div>
 
               <!-- Sector Badge -->
-              <span class="text-[9px] font-label-bold text-emerald-400 bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 rounded-full">
+              <span class="text-[11px] font-label-bold text-emerald-400 bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 rounded-full whitespace-nowrap">
                 Instansi Faskes
               </span>
             </div>
@@ -166,6 +202,8 @@
               <img
                 src="/puskesmas wonokerto/Tangkapan Layar 2026-08-07 pukul 22.04.52.webp"
                 alt="Sistem Rekam Medis EMR Puskesmas Wonokerto"
+                width="3600"
+                height="2066"
                 class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
                 loading="lazy"
                 decoding="async"
@@ -175,7 +213,7 @@
               <!-- Bottom Pill Overlay inside Screenshot -->
               <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between z-10">
                 <div class="flex items-center gap-2 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full border border-white/15">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                   <span class="text-[10px] text-white font-label-bold">Sistem Aktif Berjalan di Poli</span>
                 </div>
                 <span class="text-[10px] font-mono text-white/80 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
@@ -252,8 +290,7 @@
 
       <!-- Project 2: Toko Konveksi Wonopringgo -->
       <article
-        use:tilt3D={{ maxTilt: 3.5, perspective: 1100, glare: true }}
-        class="case-card bg-white rounded-[28px] border border-border-hairline overflow-hidden flex flex-col justify-between shadow-[0_15px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_25px_60px_rgba(0,105,72,0.12)] transition-[box-shadow,border-color] duration-300 group hover:border-primary/40 will-change-transform"
+        class="case-card bg-white rounded-[28px] border border-border-hairline overflow-hidden flex flex-col justify-between shadow-[0_15px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_25px_60px_rgba(0,105,72,0.12)] hover:-translate-y-1 transition-all duration-300 group hover:border-primary/40 will-change-transform"
       >
         <div>
           <!-- High-Fidelity Browser Window Frame Mockup -->
@@ -274,7 +311,7 @@
               </div>
 
               <!-- Sector Badge -->
-              <span class="text-[9px] font-label-bold text-blue-400 bg-blue-500/15 border border-blue-400/30 px-2 py-0.5 rounded-full">
+              <span class="text-[11px] font-label-bold text-blue-400 bg-blue-500/15 border border-blue-400/30 px-2.5 py-0.5 rounded-full whitespace-nowrap">
                 Grosir &amp; Produksi
               </span>
             </div>
@@ -284,6 +321,8 @@
               <img
                 src="/toko konveksi wonopringgo/Tangkapan Layar 2026-08-09 pukul 00.24.23.webp"
                 alt="Sistem POS Multi-Gudang Toko Konveksi Wonopringgo"
+                width="2880"
+                height="1800"
                 class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
                 loading="lazy"
                 decoding="async"
@@ -293,7 +332,7 @@
               <!-- Bottom Pill Overlay inside Screenshot -->
               <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between z-10">
                 <div class="flex items-center gap-2 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full border border-white/15">
-                  <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
                   <span class="text-[10px] text-white font-label-bold">Kasir &amp; Multi-Gudang</span>
                 </div>
                 <span class="text-[10px] font-mono text-white/80 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
@@ -368,6 +407,63 @@
         </div>
       </article>
 
+    </div>
+
+    <!-- Cohesive Light Live Demo Showcase Strip (brings Website & Dashboard demos to homepage) -->
+    <div class="mt-12 md:mt-16 pt-10 md:pt-12 border-t border-border-hairline/80">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div class="text-left">
+          <p class="font-label-sm text-[11px] uppercase tracking-widest text-primary font-label-bold mb-1">
+            Live Demo Website &amp; Dashboard
+          </p>
+          <h3 class="font-headline-md text-lg sm:text-xl font-bold text-on-surface">
+            Contoh website dan dashboard yang siap dicoba di browser
+          </h3>
+        </div>
+        <a
+          href="/portfolio?scope=landing"
+          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-label-bold text-primary hover:underline shrink-0"
+        >
+          <span>Semua 12 Website</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+        {#each liveShowcase as demo (demo.demoUrl)}
+          <a
+            href={demo.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-white rounded-2xl border border-border-hairline hover:border-primary/45 overflow-hidden shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col"
+          >
+            <div class="relative aspect-[1280/671] w-full overflow-hidden bg-surface-container-low">
+              <img
+                src={demo.image}
+                alt={`Preview live demo ${demo.title}`}
+                width="1280"
+                height="671"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div class="px-4 py-3 flex items-center justify-between gap-3">
+              <div class="text-left min-w-0">
+                <p class="font-label-bold text-sm text-on-surface group-hover:text-primary transition-colors truncate">
+                  {demo.title}
+                </p>
+                <p class="font-body-md text-[11px] text-text-muted truncate">
+                  {demo.category}
+                </p>
+              </div>
+              <span class="w-7 h-7 rounded-full bg-surface-container group-hover:bg-primary text-on-surface group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <span class="material-symbols-outlined text-[15px]">north_east</span>
+              </span>
+            </div>
+          </a>
+        {/each}
+      </div>
     </div>
 
     <!-- Unified Portfolio & Demo Catalog CTA Button (Single Direct Action to Wadah) -->

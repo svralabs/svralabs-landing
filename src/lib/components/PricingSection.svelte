@@ -142,8 +142,7 @@
       
       <!-- Card 1: Solusi Siap Pakai -->
       <div
-        use:tilt3D={{ maxTilt: 6, perspective: 1000, scale: 1.015, glare: true }}
-        class="pricing-card bg-white rounded-[24px] p-6 md:p-7 flex flex-col justify-between shadow-[0_10px_35px_rgba(0,0,0,0.04)] border border-border-hairline preserve-3d will-change-transform"
+        class="pricing-card bg-white rounded-[24px] p-6 md:p-7 flex flex-col justify-between shadow-[0_10px_35px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_40px_rgba(0,105,72,0.08)] hover:-translate-y-1 transition-all duration-300 border border-border-hairline will-change-transform"
       >
         <div>
           <div class="mb-6">
@@ -223,7 +222,7 @@
                 <span class="font-headline-md text-headline-md text-on-surface tabular-nums">Mulai Rp 3.5jt</span>
                 <span class="font-body-md text-body-md text-text-muted ml-2">/proyek</span>
               </div>
-              <p class="font-body-md text-body-md text-text-muted text-[13px] leading-relaxed">Sistem dibangun khusus mengikuti cara kerja timmu — selesai dibuat, 100% jadi aset milikmu.</p>
+              <p class="font-body-md text-body-md text-text-muted text-[13px] leading-relaxed">Dibangun mengikuti cara kerja timmu. Begitu selesai, sistem dan databasenya 100% jadi milikmu.</p>
             </div>
 
             <ul class="flex flex-col gap-2.5 mb-6 font-body-md text-[13px] text-on-surface-variant">
@@ -264,8 +263,7 @@
 
       <!-- Card 3: Skala Besar & AI -->
       <div
-        use:tilt3D={{ maxTilt: 6, perspective: 1000, scale: 1.015, glare: true }}
-        class="pricing-card bg-white rounded-[24px] p-6 md:p-7 flex flex-col justify-between shadow-[0_10px_35px_rgba(0,0,0,0.04)] border border-border-hairline preserve-3d will-change-transform"
+        class="pricing-card bg-white rounded-[24px] p-6 md:p-7 flex flex-col justify-between shadow-[0_10px_35px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_40px_rgba(0,105,72,0.08)] hover:-translate-y-1 transition-all duration-300 border border-border-hairline will-change-transform"
       >
         <div>
           <div class="mb-6">

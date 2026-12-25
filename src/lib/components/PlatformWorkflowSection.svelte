@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { isReducedMotion, sectionLayeredParallax, tilt3D } from '$lib/actions/gsapParallax';
+  import { isReducedMotion, sectionLayeredParallax } from '$lib/actions/gsapParallax';
 
   let workflowRoot: HTMLElement;
   let pinContainer: HTMLElement;
@@ -47,13 +47,6 @@
         { opacity: 0, y: 12 },
         { opacity: 1, y: 0, duration: 0.5 },
         0.05
-      );
-
-      entranceTl.fromTo(
-        '.workflow-kicker-icon',
-        { opacity: 0, scale: 0.7 },
-        { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.8)' },
-        0.1
       );
 
       const words = headlineEl ? headlineEl.querySelectorAll('.workflow-word') : [];
@@ -153,8 +146,8 @@
             '-=0.2'
           )
           .to('.workflow-step-1', {
-            opacity: 0.45,
-            y: -8,
+            opacity: 0.65,
+            y: -6,
             duration: 0.45
           })
           .to(
@@ -197,7 +190,6 @@
     <!-- Section Title (data-depth="content") -->
     <div data-depth="content" class="flex flex-col items-center text-center mb-10 md:mb-14">
       <div class="workflow-kicker inline-flex items-center space-x-2 bg-white px-4 py-1.5 rounded-full mb-4 border border-slate-200 shadow-[0_4px_14px_-2px_rgba(0,0,0,0.06)] select-none">
-        <span class="workflow-kicker-icon material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
         <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-label-bold">ALUR KERJA KASIR</span>
       </div>
 
@@ -216,7 +208,7 @@
         <span class="inline-block overflow-hidden align-top"><span class="workflow-word inline-block italic text-primary font-light workflow-accent-text">sendiri.</span></span>
       </h2>
       <p class="workflow-desc font-body-lg text-body-lg text-text-muted max-w-2xl mx-auto leading-relaxed">
-        Alur kerja terintegrasi dari input pesanan di meja kasir hingga otomatisasi rekap pembukuan harian.
+        Alur dari input pesanan di meja kasir sampai rekap pembukuan harian jalan otomatis.
       </p>
     </div>
 
@@ -252,7 +244,7 @@
           </div>
 
           <!-- Step 2 Text -->
-          <div class="workflow-step-2 lg:opacity-70 transition-opacity duration-300">
+          <div class="workflow-step-2 lg:opacity-85 transition-opacity duration-300">
             <span class="inline-block px-3.5 py-1 bg-primary-fixed text-on-primary-fixed rounded-full font-label-sm text-label-sm uppercase tracking-wider mb-5">
               02 · REKAP OTOMATIS
             </span>
@@ -282,8 +274,7 @@
           
           <!-- Mockup 1: Checkout Interface Card -->
           <div
-            use:tilt3D={{ maxTilt: 4, scale: 1.01 }}
-            class="workflow-mockup-1 relative rounded-[24px] overflow-hidden bg-white border border-border-hairline shadow-[0_20px_50px_rgba(0,0,0,0.06)] p-5 md:p-6 will-change-transform"
+            class="workflow-mockup-1 relative rounded-[24px] overflow-hidden bg-white border border-border-hairline shadow-[0_20px_50px_rgba(0,0,0,0.06)] hover:shadow-[0_24px_56px_rgba(0,105,72,0.09)] transition-shadow duration-300 p-5 md:p-6 will-change-transform"
           >
             <div class="w-full max-w-[340px] mx-auto bg-surface-container-lowest rounded-2xl p-4 border border-border-hairline shadow-sm">
               <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-border-hairline">
@@ -301,24 +292,23 @@
 
               <div class="grid grid-cols-3 gap-2 mb-4">
                 {#each menuCells as cell}
-                  <div class="workflow-item-cell h-12 bg-surface-container rounded-xl flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:bg-primary/15 hover:text-primary transition-colors duration-200 cursor-pointer">
-                    <span class="material-symbols-outlined text-[16px]">{cell.icon}</span>
-                    <span class="text-[9px] font-label-bold">{cell.label}</span>
+                  <div class="workflow-item-cell h-12 bg-surface-container rounded-xl flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">{cell.icon}</span>
+                    <span class="text-[11px] font-label-bold">{cell.label}</span>
                   </div>
                 {/each}
               </div>
 
-              <button type="button" class="workflow-checkout-btn w-full bg-primary text-on-primary py-2.5 rounded-xl font-label-bold text-xs sm:text-sm shadow-md transition-colors duration-300 cursor-pointer flex items-center justify-center gap-2">
+              <div class="workflow-checkout-btn w-full bg-primary text-on-primary py-2.5 rounded-xl font-label-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2" aria-hidden="true">
                 <span>Checkout Transaksi</span>
                 <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-              </button>
+              </div>
             </div>
           </div>
 
           <!-- Mockup 2: Velocity Efficiency Growth Chart (Fixed Concrete Container Heights) -->
           <div
-            use:tilt3D={{ maxTilt: 4, scale: 1.01 }}
-            class="workflow-mockup-2 relative rounded-[24px] overflow-hidden bg-white border border-border-hairline shadow-[0_20px_50px_rgba(0,0,0,0.06)] p-5 md:p-6 will-change-transform"
+            class="workflow-mockup-2 relative rounded-[24px] overflow-hidden bg-white border border-border-hairline shadow-[0_20px_50px_rgba(0,0,0,0.06)] hover:shadow-[0_24px_56px_rgba(0,105,72,0.09)] transition-shadow duration-300 p-5 md:p-6 will-change-transform"
           >
             <div class="flex items-center justify-between mb-3 gap-2">
               <div>
@@ -333,7 +323,7 @@
             <div class="w-full h-36 flex items-end justify-between gap-2.5 sm:gap-3 pt-3 border-b border-border-hairline pb-2">
               {#each workflowChartBars as bar}
                 <div class="flex-1 h-full flex flex-col items-center justify-end gap-1.5 group/wbar cursor-pointer relative">
-                  <span class="opacity-0 group-hover/wbar:opacity-100 transition-opacity duration-150 bg-on-surface text-surface text-[9px] font-mono px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap pointer-events-none">
+                  <span class="opacity-0 group-hover/wbar:opacity-100 transition-opacity duration-150 bg-on-surface text-surface text-[10px] font-mono px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap pointer-events-none">
                     {bar.value}
                   </span>
                   <div class="w-full flex-1 flex items-end min-h-0">
@@ -346,7 +336,7 @@
                       style="height: {bar.pct}%; transform-origin: bottom center;"
                     ></div>
                   </div>
-                  <span class="text-[10px] font-label-sm {bar.active ? 'text-primary font-bold' : 'text-text-muted'}">{bar.day}</span>
+                  <span class="text-[11px] font-label-sm {bar.active ? 'text-primary font-bold' : 'text-text-muted'}">{bar.day}</span>
                 </div>
               {/each}
             </div>
